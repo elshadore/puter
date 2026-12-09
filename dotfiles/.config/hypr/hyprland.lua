@@ -163,6 +163,8 @@ hl.bind(mod .. " + f", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mod .. " + e", hl.dsp.exec_cmd("emacs"))
 hl.bind(mod .. " + semicolon", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
 hl.bind(mod .. " + m", hl.dsp.exec_cmd("rofi -show window -show-icons"))
+hl.bind(mod .. " + slash", hl.dsp.exec_cmd("dunstctl close"))
+hl.bind(mod .. " + shift + slash", hl.dsp.exec_cmd("dunstctl close-all"))
 
 hl.bind(mod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + down", hl.dsp.focus({ direction = "down" }))

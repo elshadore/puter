@@ -8,10 +8,17 @@ hl.on("hyprland.start", function()
 end)
 
 hl.monitor({
-    output = "",
+    output = "HDMI-A-1",
     mode = "preferred",
     position = "auto",
-    scale = "auto",
+    scale = 1,
+})
+
+hl.monitor({
+    output = "HDMI-A-2",
+    mode = "preferred",
+    position = "auto",
+    scale = 1,
 })
 
 hl.env("XCURSOR_SIZE", "32")

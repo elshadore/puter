@@ -140,7 +140,6 @@ hl.device({
     sensitivity = -0.5,
 })
 
-
 local mod = "SUPER"
 
 hl.bind(mod .. " + shift + q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
@@ -156,10 +155,20 @@ hl.bind(mod .. " + down", hl.dsp.focus({ direction = "down" }))
 hl.bind(mod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
 
+hl.bind(mod .. " + shift + left", hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mod .. " + shift + down", hl.dsp.window.swap({ direction = "down" }))
+hl.bind(mod .. " + shift + up", hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mod .. " + shift + right", hl.dsp.window.swap({ direction = "right" }))
+
 hl.bind(mod .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + j", hl.dsp.focus({ direction = "down" }))
 hl.bind(mod .. " + k", hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + l", hl.dsp.focus({ direction = "right" }))
+
+hl.bind(mod .. " + shift + h", hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mod .. " + shift + j", hl.dsp.window.swap({ direction = "down" }))
+hl.bind(mod .. " + shift + k", hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mod .. " + shift + l", hl.dsp.window.swap({ direction = "right" }))
 
 hl.bind(mod .. " + grave", hl.dsp.focus({ workspace = 1}))
 hl.bind(mod .. " + 1", hl.dsp.focus({ workspace = 2}))
@@ -184,22 +193,22 @@ hl.bind(mod .. " + shift + 8", hl.dsp.window.move({ workspace = 9}))
 hl.bind(mod .. " + shift + 9", hl.dsp.window.move({ workspace = 0}))
 
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 hl.window_rule({
     name  = "suppress-maximize-events",

@@ -201,24 +201,13 @@ _?_: cheatsheet
 Goto
 -------------
 _i_: init file
-_h_: homepage
-_t_: todos
-_c_: castle
-_d_: dailies
-_z_: misc todos
-_t_: misc todos
-_p_: philsophy
+_z_: todos
 _l_: line
 
 "
   
   ("i" adam/goto-init-file)
-  ("h" adam/goto-homepage)
   ("z" adam/goto-todos)
-  ("t" adam/goto-todos)
-  ("c" adam/goto-castle)
-  ("d" adam/goto-dailies)
-  ("p" adam/goto-philosophy)
   ("l" goto-line)
   ("RET" nil "quit" :color blue)
   ("q" nil "quit" :color blue))

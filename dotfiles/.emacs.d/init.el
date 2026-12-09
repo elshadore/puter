@@ -72,7 +72,7 @@
 (adam/load-theme 'doom-ir-black)
 
 (load-file custom-file)
-(adam/goto-homepage)
+(adam/goto-todos)
 
 (provide 'init)
 ;;; init.el ends here

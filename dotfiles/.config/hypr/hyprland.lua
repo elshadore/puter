@@ -4,7 +4,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("dunst")
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("emacs")
+    hl.exec_cmd("emacs", { workspace = 1 })
+    hl.exec_cmd("firefox", { workspace = 2 })
+    hl.exec_cmd("kitty -e btop", { workspace = 10 })
 end)
 
 hl.monitor({

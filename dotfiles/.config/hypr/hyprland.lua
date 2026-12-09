@@ -164,6 +164,10 @@ hl.device({
 
 local mod = "SUPER"
 
+local function set_layout(name)
+    hl.workspace_rule({ workspace = tostring(hl.get_active_workspace().id), layout = name })
+end
+
 hl.bind(mod .. " + shift + q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 hl.bind(mod .. " + return", hl.dsp.exec_cmd("kitty"))
@@ -195,6 +199,12 @@ hl.bind(mod .. " + shift + h", hl.dsp.window.swap({ direction = "left" }))
 hl.bind(mod .. " + shift + j", hl.dsp.window.swap({ direction = "down" }))
 hl.bind(mod .. " + shift + k", hl.dsp.window.swap({ direction = "up" }))
 hl.bind(mod .. " + shift + l", hl.dsp.window.swap({ direction = "right" }))
+
+hl.bind(mod .. " + n", hl.dsp.layout("cyclenext"))
+hl.bind(mod .. " + p", hl.dsp.layout("cycleprev"))
+
+hl.bind(mod .. " + t", function() set_layout("dwindle") end)
+hl.bind(mod .. " + s", function() set_layout("monocle") end)
 
 hl.bind(mod .. " + grave", hl.dsp.focus({ workspace = 1}))
 hl.bind(mod .. " + 1", hl.dsp.focus({ workspace = 2}))

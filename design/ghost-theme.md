@@ -15,6 +15,7 @@ WOOOO Spooky ghost theme. This isn't completed yet but WOOOO spooky 👻👻👻
 ## Highlights
 - Slush: #d9f9ff
 - Ice: #91e7f7
+- Harsh Ice: #2edeff
 - Sharp Pink: #fd72cd
 - Baby Pink: #fcbcff
 - Vibrant Pink: #fa7bff

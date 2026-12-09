@@ -31,11 +31,11 @@ hl.env("HYPRCURSOR_SIZE", "32")
 
 hl.config({
     general = {
-        gaps_in  = 3,
+        gaps_in = 3,
         gaps_out = 10,
-        border_size = 1,
+        border_size = 2,
         col = {
-            active_border   = { colors = {"rgba(98ff8aff)", "rgba(91e7f7ff)"}, angle = 45 },
+            active_border   = { colors = {"rgba(98ff8aff)", "rgba(2edeffff)"}, angle = 45 },
             inactive_border = "rgba(050311ff)",
         },
         resize_on_border = false,
@@ -44,8 +44,8 @@ hl.config({
     },
 
     decoration = {
-        rounding = 0,
-        rounding_power = 1,
+        rounding = 5,
+        rounding_power = 4,
         active_opacity = 1.0,
         inactive_opacity = 1.0,
         shadow = {
@@ -199,7 +199,7 @@ hl.bind(mod .. " + 5", hl.dsp.focus({ workspace = 6}))
 hl.bind(mod .. " + 6", hl.dsp.focus({ workspace = 7}))
 hl.bind(mod .. " + 7", hl.dsp.focus({ workspace = 8}))
 hl.bind(mod .. " + 8", hl.dsp.focus({ workspace = 9}))
-hl.bind(mod .. " + 9", hl.dsp.focus({ workspace = 0}))
+hl.bind(mod .. " + 9", hl.dsp.focus({ workspace = 10}))
 
 hl.bind(mod .. " + shift + grave", hl.dsp.window.move({ workspace = 1}))
 hl.bind(mod .. " + shift + 1", hl.dsp.window.move({ workspace = 2}))
@@ -210,7 +210,7 @@ hl.bind(mod .. " + shift + 5", hl.dsp.window.move({ workspace = 6}))
 hl.bind(mod .. " + shift + 6", hl.dsp.window.move({ workspace = 7}))
 hl.bind(mod .. " + shift + 7", hl.dsp.window.move({ workspace = 8}))
 hl.bind(mod .. " + shift + 8", hl.dsp.window.move({ workspace = 9}))
-hl.bind(mod .. " + shift + 9", hl.dsp.window.move({ workspace = 0}))
+hl.bind(mod .. " + shift + 9", hl.dsp.window.move({ workspace = 10}))
 
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))

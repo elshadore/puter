@@ -158,6 +158,8 @@ hl.bind(mod .. " + shift + q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/nu
 
 hl.bind(mod .. " + return", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + w", hl.dsp.window.close())
+hl.bind(mod .. " + space", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + f", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mod .. " + e", hl.dsp.exec_cmd("emacs"))
 hl.bind(mod .. " + semicolon", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
 hl.bind(mod .. " + m", hl.dsp.exec_cmd("rofi -show window -show-icons"))

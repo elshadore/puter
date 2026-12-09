@@ -31,12 +31,12 @@ hl.env("HYPRCURSOR_SIZE", "32")
 
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
-        border_size = 2,
+        gaps_in  = 3,
+        gaps_out = 10,
+        border_size = 1,
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"rgba(98ff8aff)", "rgba(91e7f7ff)"}, angle = 45 },
+            inactive_border = "rgba(050311ff)",
         },
         resize_on_border = false,
         allow_tearing = false,
@@ -44,9 +44,9 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
-        active_opacity   = 1.0,
+        rounding = 0,
+        rounding_power = 1,
+        active_opacity = 1.0,
         inactive_opacity = 1.0,
         shadow = {
             enabled = true,
@@ -113,8 +113,9 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,
+        force_default_wallpaper = 0,
         disable_hyprland_logo = true,
+        disable_splash_rendering = true,
     },
 })
 

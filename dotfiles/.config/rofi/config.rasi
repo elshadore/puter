@@ -17,7 +17,8 @@
 
 window {
     background-color: @adam-bg;
-    border-color: @adam-border;
+    /* border-color: @adam-border; */
+    border-color: @adam-red;
     location: center;
     border: 1px;
 }

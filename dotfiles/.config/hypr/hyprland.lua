@@ -21,6 +21,9 @@ hl.monitor({
     scale = 1,
 })
 
+hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", default = true })
+hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-2", default = true })
+
 hl.env("XCURSOR_SIZE", "32")
 hl.env("HYPRCURSOR_SIZE", "32")
 

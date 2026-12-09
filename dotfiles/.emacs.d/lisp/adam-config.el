@@ -343,9 +343,13 @@
       (brace-list-open . +)
       (case-label . +))))
   (setq c-default-style "adam")
+  
+  ;; This conflicts with C-c C-l of lsp prefixes
+  ;; By default is some electric parens or something
+  (define-key c-mode-base-map (kbd "C-c C-l") nil)
+  
   (adam/add-lsp-hook 'c-mode-hook)
   (adam/add-lsp-hook 'c++-mode-hook)
-  (adam/add-lsp-hook 'simpc-mode-hook)
   (when adam/lsp-enabled
     (setq lsp-clients-clangd-args '("--fallback-style=none" "--clang-tidy=0" "--header-insertion=never"))))
 
@@ -376,6 +380,11 @@
   (setq lua-indent-nested-block-content-align nil))
 
 (use-package nix-mode)
+
+(use-package qml-ts-mode
+  :straight (qml-ts-mode :type git :host github :repo "xhcoding/qml-ts-mode")
+  :config
+  (add-hook 'qml-ts-mode-hook (lambda () (setq-local electric-indent-chars '(?\n ?\( ?\) ?{ ?} ?\[ ?\] ?\; ?,)))))
 
 (use-package js
   :straight t)
@@ -477,30 +486,6 @@
     (setq xclip-method 'wl-copy)))
 
 (xclip-mode)
-
-(use-package mu4e
-  :config
-  (setq mu4e-change-filenames-when-moving t)
-  
-  (setq mu4e-use-fancy-chars t)
-
-  (setq mu4e-update-interval (adam/minutes 5))
-  (setq mu4e-get-mail-command "mbsync -a")
-  (setq mu4e-maildir "~/Mail")
-
-  (setq mu4e-drafts-folder "/Drafts")
-  (setq mu4e-sent-folder "/Sent Mail")
-  (setq mu4e-refile-folder "/All Mail")
-  (setq mu4e-trash-folder "/Trash")
-
-  (setq mu4e-maildir-shortcuts
-      '(("/Inbox" . i)
-        ("/Sent Mail" . ?s)
-        ("/Trash" . ?t)
-        ("/Drafts" . ?d)
-        ("/All Mail" . ?a)))
-  
-  (mu4e t))
 
 (provide 'adam-config)
 ;;; adam-config.el ends here

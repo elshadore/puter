@@ -54,6 +54,7 @@ PanelWindow {
             spacing: 6
 
             Row {
+                id: workspacesRow
                 Layout.alignment: Qt.AlignVCenter
                 spacing: 4
 
@@ -101,20 +102,12 @@ PanelWindow {
                 Layout.fillWidth: true
             }
 
-            Text {
-                Layout.maximumWidth: bar.width / 3
-                text: bar.activeWindow?.title ?? ""
-                color: "#eee7f0"
-                font.family: "IosevkaNerdFontMono"
-                font.pixelSize: 14
-                elide: Text.ElideRight
-            }
-
             Item {
                 Layout.fillWidth: true
             }
 
             Text {
+                id: clockText
                 Layout.alignment: Qt.AlignVCenter
                 text: Qt.formatDateTime(bar.now, "dddd dd-MM-yyyy HH:mm:ss")
                 color: "#9d969e"
@@ -123,6 +116,7 @@ PanelWindow {
             }
             
             Row {
+                id: trayRow
                 Layout.alignment: Qt.AlignVCenter
                 spacing: 4
 
@@ -155,6 +149,18 @@ PanelWindow {
                     }
                 }
             }
+        }
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.min(implicitWidth, parent.width - 2 * Math.max(workspacesRow.width, clockText.width + trayRow.width + 6) - 32)
+            text: bar.activeWindow?.title ?? ""
+            color: "#eee7f0"
+            font.family: "IosevkaNerdFontMono"
+            font.pixelSize: 14
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
         }
     }
 

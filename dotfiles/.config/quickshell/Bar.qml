@@ -139,10 +139,19 @@ PanelWindow {
                             anchors.fill: parent
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
                             onClicked: mouse => {
-                                if (mouse.button === Qt.LeftButton)
-                                    trayItem.modelData.activate()
-                                else
-                                    trayItem.modelData.secondaryActivate()
+                                const item = trayItem.modelData
+                                const pos = trayItem.mapToItem(bar.contentItem, mouse.x, mouse.y)
+
+                                if (mouse.button === Qt.RightButton) {
+                                    if (item.hasMenu)
+                                        item.display(bar, pos.x, pos.y)
+                                    else
+                                        item.secondaryActivate()
+                                } else if (item.hasMenu) {
+                                    item.display(bar, pos.x, pos.y)
+                                } else {
+                                    item.activate()
+                                }
                             }
                         }
                     }

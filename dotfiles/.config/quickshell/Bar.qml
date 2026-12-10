@@ -10,6 +10,8 @@ PanelWindow {
 
     property var modelData
 
+    property var now: new Date()
+
     readonly property var activeWindow: {
         const toplevel = Hyprland.activeToplevel
         if (!toplevel)
@@ -112,9 +114,17 @@ PanelWindow {
                 Layout.fillWidth: true
             }
 
+            Text {
+                Layout.alignment: Qt.AlignVCenter
+                text: Qt.formatDateTime(bar.now, "dddd dd-MM-yyyy HH:mm:ss")
+                color: "#9d969e"
+                font.family: "IosevkaNerdFontMono"
+                font.pixelSize: 14
+            }
+            
             Row {
                 Layout.alignment: Qt.AlignVCenter
-                spacing: 6
+                spacing: 8
 
                 Repeater {
                     model: SystemTray.items
@@ -146,5 +156,12 @@ PanelWindow {
                 }
             }
         }
+    }
+
+    Timer {
+        interval: 1000
+        running: true
+        repeat: true
+        onTriggered: bar.now = new Date()
     }
 }

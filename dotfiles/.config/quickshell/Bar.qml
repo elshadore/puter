@@ -30,18 +30,18 @@ PanelWindow {
     }
 
     margins {
-        top: 10
-        left: 10
-        right: 10
+        top: 8
+        left: 8
+        right: 8
     }
 
     implicitHeight: 32
-    exclusiveZone: implicitHeight + margins.top
+    exclusiveZone: implicitHeight
     color: "transparent"
 
     Rectangle {
         anchors.fill: parent
-        radius: 10
+        radius: 14
         color: "#050311"
 
         Rectangle {
@@ -50,10 +50,8 @@ PanelWindow {
                 right: parent.right
                 bottom: parent.bottom
             }
-            anchors.leftMargin: 10
-            anchors.rightMargin: 10
-            height: 1
-            color: "#18132d"
+            anchors.leftMargin: 14
+            anchors.rightMargin: 14
         }
 
         RowLayout {
@@ -80,7 +78,7 @@ PanelWindow {
 
                         Rectangle {
                             anchors.fill: parent
-                            radius: 4
+                            radius: 14
                             color: Hyprland.focusedWorkspace?.id === workspace.modelData.id
                                 ? "#18132d"
                                 : hover.containsMouse ? "#0c0723" : "transparent"
@@ -89,7 +87,7 @@ PanelWindow {
                         Text {
                             anchors.centerIn: parent
                             text: workspace.modelData.name
-                            color: Hyprland.focusedWorkspace?.id === workspace.modelData.id ? "#98ff8a" : "#9d969e"
+                            color: Hyprland.focusedWorkspace?.id === workspace.modelData.id ? "#fcbcff" : "#9d969e"
                             font.family: "IosevkaNerdFontMono"
                             font.pixelSize: 14
                             font.bold: Hyprland.focusedWorkspace?.id === workspace.modelData.id

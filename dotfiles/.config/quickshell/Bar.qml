@@ -10,6 +10,15 @@ PanelWindow {
 
     property var modelData
 
+    readonly property var activeWindow: {
+        const toplevel = Hyprland.activeToplevel
+        if (!toplevel)
+            return null
+        if (toplevel.workspace?.id !== Hyprland.focusedWorkspace?.id)
+            return null
+        return toplevel
+    }
+
     screen: modelData
 
     anchors {
@@ -92,7 +101,7 @@ PanelWindow {
 
             Text {
                 Layout.maximumWidth: bar.width / 3
-                text: Hyprland.activeToplevel?.title ?? ""
+                text: bar.activeWindow?.title ?? ""
                 color: "#eee7f0"
                 font.family: "IosevkaNerdFontMono"
                 font.pixelSize: 14

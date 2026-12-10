@@ -89,7 +89,7 @@ PanelWindow {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: Hyprland.dispatch("workspace " + workspace.modelData.name)
+                            onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = "' + workspace.modelData.name + '" })')
                         }
                     }
                 }

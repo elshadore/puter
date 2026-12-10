@@ -30,7 +30,7 @@ PanelWindow {
             anchors {
                 left: parent.left
                 right: parent.right
-                bottom: parent.bottom
+                top: parent.top
             }
             height: 1
             color: "#18132d"
@@ -70,8 +70,8 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: workspace.modelData.name
                             color: Hyprland.focusedWorkspace?.id === workspace.modelData.id ? "#98ff8a" : "#9d969e"
-                            font.family: "monospace"
-                            font.pixelSize: 13
+                            font.family: "IosevkaNerdFontMono"
+                            font.pixelSize: 14
                             font.bold: Hyprland.focusedWorkspace?.id === workspace.modelData.id
                         }
 
@@ -94,7 +94,7 @@ PanelWindow {
                 Layout.maximumWidth: bar.width / 3
                 text: Hyprland.activeToplevel?.title ?? ""
                 color: "#eee7f0"
-                font.family: "monospace"
+                font.family: "IosevkaNerdFontMono"
                 font.pixelSize: 13
                 elide: Text.ElideRight
             }

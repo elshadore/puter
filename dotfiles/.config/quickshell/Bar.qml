@@ -29,8 +29,14 @@ PanelWindow {
         right: true
     }
 
+    margins {
+        top: 10
+        left: 10
+        right: 10
+    }
+
     implicitHeight: 32
-    exclusiveZone: implicitHeight
+    exclusiveZone: implicitHeight + margins.top
     color: "transparent"
 
     Rectangle {

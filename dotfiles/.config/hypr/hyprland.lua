@@ -36,7 +36,7 @@ hl.config({
         gaps_out = 10,
         border_size = 2,
         col = {
-            active_border   = { colors = {"rgba(ff2733ff)", "rgba(fdfb7bff)"}, angle = 45 },
+            active_border   = { colors = {"rgba(9990caff)", "rgba(a871c1ff)"}, angle = 45 },
             inactive_border = "rgba(050311ff)",
         },
         resize_on_border = false,
@@ -76,7 +76,8 @@ hl.curve("quick", { type = "bezier", points = {{0.15, 0}, {0.1, 1}} })
 
 hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
 
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
+hl.animation({ leaf = "global",        enabled = true,  speed = 10, bezier = "default" })
+hl.animation({ leaf = "borderangle",   enabled = true,  speed = 50, bezier = "linear", style = "loop" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
 hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })

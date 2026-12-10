@@ -26,6 +26,7 @@ WOOOO Spooky ghost theme. This isn't completed yet but WOOOO spooky 👻👻👻
 - RED: #ff2733
 - Light Red: #ff8a91
 - Yellow: #fdfb7b
+- Thunder Yellow: #fdff33
 - Light Yellow: #fffec1
 
 ## Cool Purples

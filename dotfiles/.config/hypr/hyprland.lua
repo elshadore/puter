@@ -7,6 +7,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("qs -n")
     hl.exec_cmd("emacs", { workspace = "1 silent" })
     hl.exec_cmd("firefox", { workspace = "2 silent" })
+    hl.exec_cmd("steam", { workspace = "3 silent" })
     hl.exec_cmd("kitty -e btop", { workspace = "10 silent" })
 end)
 
@@ -182,25 +183,30 @@ hl.bind(mod .. " + m", hl.dsp.exec_cmd("rofi -show window -show-icons"))
 hl.bind(mod .. " + slash", hl.dsp.exec_cmd("dunstctl close"))
 hl.bind(mod .. " + shift + slash", hl.dsp.exec_cmd("dunstctl close-all"))
 
-hl.bind(mod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mod .. " + down", hl.dsp.focus({ direction = "down" }))
-hl.bind(mod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
+local function generate_direction_binds(map)
+	local function generate_direction_bind(key, direction)
+        hl.bind(mod .. " + " .. key, hl.dsp.focus({ direction = direction }))
+        hl.bind(mod .. " + shift + " .. key, hl.dsp.window.swap({ direction = direction }))
+        hl.bind(mod .. " + control + " .. key, hl.dsp.window.swap({ direction = direction }))
+    end
+    generate_direction_bind(map.left, "left")
+    generate_direction_bind(map.down, "down")
+    generate_direction_bind(map.up, "up")
+    generate_direction_bind(map.right, "right")
+end
 
-hl.bind(mod .. " + shift + left", hl.dsp.window.swap({ direction = "left" }))
-hl.bind(mod .. " + shift + down", hl.dsp.window.swap({ direction = "down" }))
-hl.bind(mod .. " + shift + up", hl.dsp.window.swap({ direction = "up" }))
-hl.bind(mod .. " + shift + right", hl.dsp.window.swap({ direction = "right" }))
-
-hl.bind(mod .. " + h", hl.dsp.focus({ direction = "left" }))
-hl.bind(mod .. " + j", hl.dsp.focus({ direction = "down" }))
-hl.bind(mod .. " + k", hl.dsp.focus({ direction = "up" }))
-hl.bind(mod .. " + l", hl.dsp.focus({ direction = "right" }))
-
-hl.bind(mod .. " + shift + h", hl.dsp.window.swap({ direction = "left" }))
-hl.bind(mod .. " + shift + j", hl.dsp.window.swap({ direction = "down" }))
-hl.bind(mod .. " + shift + k", hl.dsp.window.swap({ direction = "up" }))
-hl.bind(mod .. " + shift + l", hl.dsp.window.swap({ direction = "right" }))
+generate_direction_binds({
+    left = "left",
+    down = "down",
+    up = "up",
+    right = "right",
+})
+generate_direction_binds({
+    left = "h",
+    down = "j",
+    up = "k",
+    right = "l",
+})
 
 hl.bind(mod .. " + n", hl.dsp.layout("cyclenext"))
 hl.bind(mod .. " + p", hl.dsp.layout("cycleprev"))
@@ -208,27 +214,27 @@ hl.bind(mod .. " + p", hl.dsp.layout("cycleprev"))
 hl.bind(mod .. " + t", function() set_layout("dwindle") end)
 hl.bind(mod .. " + s", function() set_layout("monocle") end)
 
-hl.bind(mod .. " + grave", hl.dsp.focus({ workspace = 1}))
-hl.bind(mod .. " + 1", hl.dsp.focus({ workspace = 2}))
-hl.bind(mod .. " + 2", hl.dsp.focus({ workspace = 3}))
-hl.bind(mod .. " + 3", hl.dsp.focus({ workspace = 4}))
-hl.bind(mod .. " + 4", hl.dsp.focus({ workspace = 5}))
-hl.bind(mod .. " + 5", hl.dsp.focus({ workspace = 6}))
-hl.bind(mod .. " + 6", hl.dsp.focus({ workspace = 7}))
-hl.bind(mod .. " + 7", hl.dsp.focus({ workspace = 8}))
-hl.bind(mod .. " + 8", hl.dsp.focus({ workspace = 9}))
-hl.bind(mod .. " + 9", hl.dsp.focus({ workspace = 10}))
+hl.bind(mod .. " + grave", hl.dsp.focus({ workspace = 1 }))
+hl.bind(mod .. " + 1", hl.dsp.focus({ workspace = 2 }))
+hl.bind(mod .. " + 2", hl.dsp.focus({ workspace = 3 }))
+hl.bind(mod .. " + 3", hl.dsp.focus({ workspace = 4 }))
+hl.bind(mod .. " + 4", hl.dsp.focus({ workspace = 5 }))
+hl.bind(mod .. " + 5", hl.dsp.focus({ workspace = 6 }))
+hl.bind(mod .. " + 6", hl.dsp.focus({ workspace = 7 }))
+hl.bind(mod .. " + 7", hl.dsp.focus({ workspace = 8 }))
+hl.bind(mod .. " + 8", hl.dsp.focus({ workspace = 9 }))
+hl.bind(mod .. " + 9", hl.dsp.focus({ workspace = 10 }))
 
-hl.bind(mod .. " + shift + grave", hl.dsp.window.move({ workspace = 1}))
-hl.bind(mod .. " + shift + 1", hl.dsp.window.move({ workspace = 2}))
-hl.bind(mod .. " + shift + 2", hl.dsp.window.move({ workspace = 3}))
-hl.bind(mod .. " + shift + 3", hl.dsp.window.move({ workspace = 4}))
-hl.bind(mod .. " + shift + 4", hl.dsp.window.move({ workspace = 5}))
-hl.bind(mod .. " + shift + 5", hl.dsp.window.move({ workspace = 6}))
-hl.bind(mod .. " + shift + 6", hl.dsp.window.move({ workspace = 7}))
-hl.bind(mod .. " + shift + 7", hl.dsp.window.move({ workspace = 8}))
-hl.bind(mod .. " + shift + 8", hl.dsp.window.move({ workspace = 9}))
-hl.bind(mod .. " + shift + 9", hl.dsp.window.move({ workspace = 10}))
+hl.bind(mod .. " + shift + grave", hl.dsp.window.move({ workspace = 1, follow = false }))
+hl.bind(mod .. " + shift + 1", hl.dsp.window.move({ workspace = 2, follow = false }))
+hl.bind(mod .. " + shift + 2", hl.dsp.window.move({ workspace = 3, follow = false }))
+hl.bind(mod .. " + shift + 3", hl.dsp.window.move({ workspace = 4, follow = false }))
+hl.bind(mod .. " + shift + 4", hl.dsp.window.move({ workspace = 5, follow = false }))
+hl.bind(mod .. " + shift + 5", hl.dsp.window.move({ workspace = 6, follow = false }))
+hl.bind(mod .. " + shift + 6", hl.dsp.window.move({ workspace = 7, follow = false }))
+hl.bind(mod .. " + shift + 7", hl.dsp.window.move({ workspace = 8, follow = false }))
+hl.bind(mod .. " + shift + 8", hl.dsp.window.move({ workspace = 9, follow = false }))
+hl.bind(mod .. " + shift + 9", hl.dsp.window.move({ workspace = 10, follow = false }))
 
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))

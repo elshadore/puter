@@ -66,7 +66,6 @@ PanelWindow {
 
                         required property var modelData
 
-                        visible: modelData.monitor?.name === bar.screen?.name
                         implicitWidth: 24
                         implicitHeight: 24
 
@@ -114,7 +113,7 @@ PanelWindow {
                 font.family: "IosevkaNerdFontMono"
                 font.pixelSize: 14
             }
-            
+
             Row {
                 id: trayRow
                 Layout.alignment: Qt.AlignVCenter

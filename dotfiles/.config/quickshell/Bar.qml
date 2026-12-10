@@ -124,7 +124,7 @@ PanelWindow {
             
             Row {
                 Layout.alignment: Qt.AlignVCenter
-                spacing: 8
+                spacing: 4
 
                 Repeater {
                     model: SystemTray.items
@@ -134,8 +134,8 @@ PanelWindow {
 
                         required property var modelData
 
-                        implicitWidth: 18
-                        implicitHeight: 18
+                        implicitWidth: 16
+                        implicitHeight: 16
 
                         IconImage {
                             anchors.fill: parent

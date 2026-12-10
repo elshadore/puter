@@ -1,0 +1,141 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Hyprland
+import Quickshell.Services.SystemTray
+import Quickshell.Widgets
+
+PanelWindow {
+    id: bar
+
+    property var modelData
+
+    screen: modelData
+
+    anchors {
+        top: true
+        left: true
+        right: true
+    }
+
+    implicitHeight: 32
+    exclusiveZone: implicitHeight
+    color: "#050311"
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#050311"
+
+        Rectangle {
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+            }
+            height: 1
+            color: "#18132d"
+        }
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 8
+            anchors.rightMargin: 8
+            spacing: 6
+
+            Row {
+                Layout.alignment: Qt.AlignVCenter
+                spacing: 4
+
+                Repeater {
+                    model: Hyprland.workspaces
+
+                    delegate: Item {
+                        id: workspace
+
+                        required property var modelData
+
+                        visible: modelData.monitor?.name === bar.screen?.name
+                        implicitWidth: 24
+                        implicitHeight: 24
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 4
+                            color: Hyprland.focusedWorkspace?.id === workspace.modelData.id
+                                ? "#18132d"
+                                : hover.containsMouse ? "#0c0723" : "transparent"
+                        }
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: workspace.modelData.name
+                            color: Hyprland.focusedWorkspace?.id === workspace.modelData.id ? "#98ff8a" : "#9d969e"
+                            font.family: "monospace"
+                            font.pixelSize: 13
+                            font.bold: Hyprland.focusedWorkspace?.id === workspace.modelData.id
+                        }
+
+                        MouseArea {
+                            id: hover
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Hyprland.dispatch("workspace " + workspace.modelData.name)
+                        }
+                    }
+                }
+            }
+
+            Item {
+                Layout.fillWidth: true
+            }
+
+            Text {
+                Layout.maximumWidth: bar.width / 3
+                text: Hyprland.activeToplevel?.title ?? ""
+                color: "#eee7f0"
+                font.family: "monospace"
+                font.pixelSize: 13
+                elide: Text.ElideRight
+            }
+
+            Item {
+                Layout.fillWidth: true
+            }
+
+            Row {
+                Layout.alignment: Qt.AlignVCenter
+                spacing: 6
+
+                Repeater {
+                    model: SystemTray.items
+
+                    delegate: Item {
+                        id: trayItem
+
+                        required property var modelData
+
+                        implicitWidth: 18
+                        implicitHeight: 18
+
+                        IconImage {
+                            anchors.fill: parent
+                            source: trayItem.modelData.icon
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            onClicked: mouse => {
+                                if (mouse.button === Qt.LeftButton)
+                                    trayItem.modelData.activate()
+                                else
+                                    trayItem.modelData.secondaryActivate()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

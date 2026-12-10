@@ -30,7 +30,7 @@ PanelWindow {
             anchors {
                 left: parent.left
                 right: parent.right
-                top: parent.top
+                bottom: parent.bottom
             }
             height: 1
             color: "#18132d"
@@ -95,7 +95,7 @@ PanelWindow {
                 text: Hyprland.activeToplevel?.title ?? ""
                 color: "#eee7f0"
                 font.family: "IosevkaNerdFontMono"
-                font.pixelSize: 13
+                font.pixelSize: 14
                 elide: Text.ElideRight
             }
 

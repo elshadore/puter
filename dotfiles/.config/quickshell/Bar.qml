@@ -31,10 +31,11 @@ PanelWindow {
 
     implicitHeight: 32
     exclusiveZone: implicitHeight
-    color: "#050311"
+    color: "transparent"
 
     Rectangle {
         anchors.fill: parent
+        radius: 10
         color: "#050311"
 
         Rectangle {
@@ -43,6 +44,8 @@ PanelWindow {
                 right: parent.right
                 bottom: parent.bottom
             }
+            anchors.leftMargin: 10
+            anchors.rightMargin: 10
             height: 1
             color: "#18132d"
         }

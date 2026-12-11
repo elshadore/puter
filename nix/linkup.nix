@@ -1,18 +1,18 @@
 { config, lib, ... }:
 
 let
-  config = "${config.home.homeDirectory}/puter/config";
+  puter-config = "${config.home.homeDirectory}/puter/config";
 in
 {
   home.file = {
-    ".gdbinit".source = config.lib.file.mkOutOfStoreSymlink "${config}/gdb/.gdbinit";
-    ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink "${config}/emacs/init.el";
-    ".emacs.d/early-init.el".source = config.lib.file.mkOutOfStoreSymlink "${config}/emacs/early-init.el";
-    ".emacs.d/custom.el".source = config.lib.file.mkOutOfStoreSymlink "${config}/emacs/custom.el";
+    ".gdbinit".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/gdb/.gdbinit";
+    ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/init.el";
+    ".emacs.d/early-init.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/early-init.el";
+    ".emacs.d/custom.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/custom.el";
   } // lib.mapAttrs' (name: _: lib.nameValuePair ".emacs.d/lisp/${name}" {
-    source = config.lib.file.mkOutOfStoreSymlink "${config}/emacs/lisp/${name}";
-  }) (builtins.readDir ../config/.emacs.d/lisp);
+    source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/lisp/${name}";
+  }) (builtins.readDir ../config/emacs/lisp);
 
   xdg.configFile."hypr/hyprland.lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${config}/hypr/hyprland.lua";
+    config.lib.file.mkOutOfStoreSymlink "${puter-config}/hypr/hyprland.lua";
 }

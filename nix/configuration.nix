@@ -54,6 +54,7 @@
       mpv
       kdePackages.okular
       ristretto
+      nemo
     ];
   };
 

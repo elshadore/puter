@@ -10,6 +10,7 @@
     ./dunst.nix
     ./linkup.nix
     ./miku-cursor.nix
+    ./gtk.nix
   ];
 
   home.username = "adam";

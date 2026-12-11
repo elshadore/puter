@@ -61,7 +61,7 @@
     git
     tmux
     vim
-    emacs
+    emacs-pgtk
     wget
     curl
     stow
@@ -77,6 +77,7 @@
     htop-vim
     hunspell
     hunspellDicts.en-gb-large
+    network-manager-applet
   ];
 
   networking.firewall.enable = true;

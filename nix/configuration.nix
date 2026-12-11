@@ -55,6 +55,7 @@
       kdePackages.okular
       ristretto
       nemo
+      lxappearance
     ];
   };
 

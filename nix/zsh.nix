@@ -42,42 +42,33 @@
 
     syntaxHighlighting.enable = true;
     autosuggestion.enable = true;
+  };
 
-    initContent = ''
-      git_prompt_status() {
-        local branch
-        branch=$(git symbolic-ref --short HEAD 2>/dev/null)
-        if [[ -z "$branch" ]]; then
-          return
-        fi
-
-        local status=""
-        if ! git diff --quiet 2>/dev/null; then
-          status="''${status}*"
-        fi
-        if [[ -n "$(git ls-files --others --exclude-standard 2>/dev/null)" ]]; then
-          status="''${status}?"
-        fi
-
-        echo "$branch''${status}"
-      }
-
-      prompt_status() {
-        local gitout=$(git_prompt_status)
-
-        if [[ -z "$gitout" ]]; then
-          PROMPT="%F{cyan}λ%f:%F{blue}%~%f
-      > "
-        else
-          PROMPT="%F{cyan}λ%f:%F{blue}%~%f@%F{green}''${gitout}%f
-      > "
-        fi
-      }
-
-      autoload -Uz add-zsh-hook
-      add-zsh-hook precmd prompt_status
-      prompt_status
-    '';
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+    settings = {
+      add_newline = false;
+      format = "[λ](cyan):$directory$git_branch$git_status\n$character";
+      character = {
+        success_symbol = "[>](bold)";
+        error_symbol = "[>](bold)";
+      };
+      directory = {
+        style = "blue";
+        format = "[$path]($style)";
+      };
+      git_branch = {
+        style = "green";
+        format = "[@$branch]($style)";
+      };
+      git_status = {
+        style = "green";
+        format = "[$modified$untracked]($style)";
+        modified = "*";
+        untracked = "?";
+      };
+    };
   };
 
   home.sessionPath = [

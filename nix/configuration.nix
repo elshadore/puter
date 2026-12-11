@@ -1,6 +1,12 @@
 { config, pkgs, ... }:
 
 { 
+  imports = [ <home-manager/nixos> ];
+
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
+  home-manager.users.adam = import ./home.nix;
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -77,7 +83,7 @@
     htop-vim
     hunspell
     hunspellDicts.en-gb-large
-    network-manager-applet
+    networkmanagerapplet
   ];
 
   networking.firewall.enable = true;

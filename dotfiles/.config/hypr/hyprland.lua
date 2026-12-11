@@ -2,8 +2,6 @@
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet")
-    hl.exec_cmd("dunst")
-    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("qs -n")
     hl.exec_cmd("emacs", { workspace = "1 silent" })
     hl.exec_cmd("firefox", { workspace = "2 silent" })

@@ -30,7 +30,11 @@
     enable = true; alsa.enable = true; alsa.support32Bit = true; pulse.enable = true;
   };
 
-  users.users."adam" = { isNormalUser = true; description = "adam"; extraGroups = [ "networkmanager" "wheel" ]; packages = with pkgs; [
+  programs.zsh.enable = true;
+
+  environment.pathsToLink = [ "/share/zsh" ];
+
+  users.users."adam" = { isNormalUser = true; description = "adam"; shell = pkgs.zsh; extraGroups = [ "networkmanager" "wheel" ]; packages = with pkgs; [
       steam
       steamcmd
       dunst
@@ -73,6 +77,7 @@
     stow
     rustup
     zig
+    python315
     gcc
     gdb
     clang

@@ -7,6 +7,16 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("kitty -e btop", { workspace = "10 silent" })
 end)
 
+local function name_workspace(ws)
+    hl.exec_cmd("hyprctl dispatch renameworkspace " .. ws.id .. " " .. (ws.id - 1))
+end
+
+hl.on("workspace.created", name_workspace)
+
+for _, ws in ipairs(hl.get_workspaces()) do
+    name_workspace(ws)
+end
+
 hl.monitor({
     output = "HDMI-A-1",
     mode = "preferred",

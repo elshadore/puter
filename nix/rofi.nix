@@ -24,6 +24,7 @@ in
       };
       selector = names: builtins.concatStringsSep ", " names;
     in {
+      "@import" = "default";
       "*" = {
         font = "IosevkaNerdFont 12";
         background-color = mkLiteral "transparent";

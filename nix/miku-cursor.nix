@@ -24,6 +24,7 @@ let
 in
 {
   home.pointerCursor = {
+    enable = true;
     name = "miku-cursor-linux";
     package = miku-cursor;
     size = 32;

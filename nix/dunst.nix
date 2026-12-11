@@ -15,7 +15,7 @@
         frame_width = 1;
         gap_size = 8;
         markup = "full";
-        format = "<b>%s</b>\n%b";
+        format = "<b>%s</b>\\n%b";
         alignment = "left";
         vertical_alignment = "center";
       };

@@ -141,6 +141,8 @@
 (use-package emms
   :config
   (require 'emms-player-mpd)
+  (require 'emms-browser)
+  (require 'emms-playing-time)
   (setq emms-player-list '(emms-player-mpd))
   (setq emms-info-functions '(emms-info-mpd))
   (setq emms-source-file-default-directory adam/music-dir)
@@ -149,11 +151,7 @@
   (setq emms-player-mpd-music-directory adam/music-dir)
   (setq emms-volume-change-amount 1)
   (setq emms-volume-change-function #'adam/mpd--callback-volume-change)
-  (require 'emms-browser)
-  (when adam/enable-mpd-on-launch
-    (adam/mpd-launch))
   (emms-mode-line-mode 1)
-  (require 'emms-playing-time)
   (emms-playing-time-mode 1))
 
 (provide 'adam-music)

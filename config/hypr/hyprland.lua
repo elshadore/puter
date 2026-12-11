@@ -1,6 +1,7 @@
 -- My Hyprland Config :)
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("systemctl --user restart quickshell.service")
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("emacs", { workspace = "1 silent" })
     hl.exec_cmd("firefox", { workspace = "2 silent" })
@@ -23,7 +24,7 @@ hl.monitor({
 
 do
     local names = {
-        [1] = "EMAC",
+        [1] = "0",
         [2] = "1",
         [3] = "2",
         [4] = "3",

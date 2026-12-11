@@ -2,7 +2,7 @@
 ;;; Commentary:
 ;;; Code:
 
-(defvar adam/auth-file "~/adam/root/auth.json")
+(defvar adam/auth-file "~/adam/castle/auth.json")
 
 (defun adam/lookup-auth (auth-sym)
   "Fetch a given auth string from the auth-file with a given symbol: AUTH-SYM."

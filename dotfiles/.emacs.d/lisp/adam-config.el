@@ -208,17 +208,6 @@
 
 (use-package forge)
 
-(use-package gptel
-  :config
-  (setq gptel-model 'deepseek-chat)
-  (setq gptel-backend
-        (gptel-make-openai "DeepSeek"
-          :host "api.deepseek.com"
-          :endpoint "/chat/completions"
-          :stream t
-          :key (adam/lookup-auth 'deepseek)
-          :models '(deepseek-chat deepseek-coder))))
-
 (use-package agent-shell
   :config
   (setq agent-shell-prefer-viewport-interaction t)

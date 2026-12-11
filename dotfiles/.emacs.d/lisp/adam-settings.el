@@ -2,6 +2,8 @@
 ;;; Commentary:
 ;;; Code:
 
+(setq ring-bell-function 'ignore)
+
 (setq custom-file "~/.emacs.d/custom.el")
 (scroll-bar-mode -1)
 (tool-bar-mode -1)

@@ -1,0 +1,85 @@
+{ config, pkgs, ... }:
+
+{ 
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.hostName = "puter";
+
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "Europe/London";
+
+  i18n.defaultLocale = "en_GB.UTF-8";
+
+  i18n.extraLocaleSettings = { LC_ADDRESS = "en_GB.UTF-8"; LC_IDENTIFICATION = "en_GB.UTF-8"; LC_MEASUREMENT = "en_GB.UTF-8"; LC_MONETARY = "en_GB.UTF-8"; LC_NAME = "en_GB.UTF-8"; LC_NUMERIC = 
+    "en_GB.UTF-8"; LC_PAPER = "en_GB.UTF-8"; LC_TELEPHONE = "en_GB.UTF-8"; LC_TIME = "en_GB.UTF-8";
+  };
+
+  console.keyMap = "uk";
+
+  services.printing.enable = true;
+
+  services.pulseaudio.enable = false; security.rtkit.enable = true; services.pipewire = {
+    enable = true; alsa.enable = true; alsa.support32Bit = true; pulse.enable = true;
+  };
+
+  users.users."adam" = { isNormalUser = true; description = "adam"; extraGroups = [ "networkmanager" "wheel" ]; packages = with pkgs; [
+      steam
+      steamcmd
+      dunst
+      wl-clipboard
+      hyprland
+      hyprpaper
+      quickshell
+      rofi
+      kitty
+      alacritty
+      mpd
+      opencode
+      krita
+      gimp
+      blender
+      mpv
+      kdePackages.okular
+      ristretto
+    ];
+  };
+
+  fonts.packages = with pkgs; [
+      nerd-fonts.iosevka
+      nerd-fonts.jetbrains-mono
+  ];
+
+  programs.firefox.enable = true;
+
+  programs.hyprland.enable = true;
+
+  nixpkgs.config.allowUnfree = true;
+
+  environment.systemPackages = with pkgs; [ 
+    git
+    tmux
+    vim
+    emacs
+    wget
+    curl
+    stow
+    rustup
+    zig
+    gcc
+    gdb
+    clang
+    lldb
+    cmake
+    gnumake
+    btop
+    htop-vim
+    hunspell
+    hunspellDicts.en-gb-large
+  ];
+
+  networking.firewall.enable = true;
+
+  system.stateVersion = "26.11";
+}

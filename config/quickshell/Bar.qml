@@ -76,10 +76,12 @@ PanelWindow {
                         implicitWidth: 24
                         implicitHeight: 24
 
+                        readonly property bool isFocused: Hyprland.focusedWorkspace?.id == workspace.modelData.id
+
                         Rectangle {
                             anchors.fill: parent
                             radius: 14
-                            color: Hyprland.focusedWorkspace?.id === workspace.modelData.id
+                            color: workspace.isFocused
                                 ? "#18132d"
                                 : hover.containsMouse ? "#0c0723" : "transparent"
                         }
@@ -87,10 +89,10 @@ PanelWindow {
                         Text {
                             anchors.centerIn: parent
                             text: workspace.modelData.name
-                            color: Hyprland.focusedWorkspace?.id === workspace.modelData.id ? "#fcbcff" : "#9d969e"
+                            color: workspace.isFocused ? "#fcbcff" : "#9d969e"
                             font.family: "IosevkaNerdFontMono"
                             font.pixelSize: 14
-                            font.bold: Hyprland.focusedWorkspace?.id === workspace.modelData.id
+                            font.bold: workspace.isFocused
                         }
 
                         MouseArea {
@@ -98,7 +100,7 @@ PanelWindow {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = "' + workspace.modelData.name + '" })')
+                            onClicked: Hyprland.dispatch("workspace " + workspace.modelData.id)
                         }
                     }
                 }

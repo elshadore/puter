@@ -2,7 +2,6 @@
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet")
-    hl.exec_cmd("qs -n")
     hl.exec_cmd("emacs", { workspace = "1 silent" })
     hl.exec_cmd("firefox", { workspace = "2 silent" })
     hl.exec_cmd("steam", { workspace = "3 silent" })

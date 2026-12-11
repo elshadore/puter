@@ -17,7 +17,7 @@
 
   programs.quickshell = {
     enable = true;
-    configs.default = ../dotfiles/.config/quickshell;
+    configs.default = ../config/quickshell;
     activeConfig = "default";
     systemd.enable = true;
   };

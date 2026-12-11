@@ -9,6 +9,7 @@
     ./btop.nix
     ./dunst.nix
     ./linkup.nix
+    ./miku-cursor.nix
   ];
 
   home.username = "adam";
@@ -56,6 +57,8 @@
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
+      serif = [ "IosevkaNerdFontMono" ];
+      sansSerif = [ "IosevkaNerdFontMono" ];
       monospace = [ "IosevkaNerdFontMono" ];
       emoji = [ "Noto Color Emoji" ];
     };

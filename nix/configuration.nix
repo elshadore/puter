@@ -50,6 +50,7 @@
       krita
       gimp
       blender
+      godot
       mpv
       kdePackages.okular
       ristretto
@@ -59,6 +60,7 @@
   fonts.packages = with pkgs; [
       nerd-fonts.iosevka
       nerd-fonts.jetbrains-mono
+      noto-fonts-color-emoji
   ];
 
   programs.firefox.enable = true;

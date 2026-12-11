@@ -7,16 +7,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("kitty -e btop", { workspace = "10 silent" })
 end)
 
-local function name_workspace(ws)
-    hl.exec_cmd("hyprctl dispatch renameworkspace " .. ws.id .. " " .. (ws.id - 1))
-end
-
-hl.on("workspace.created", name_workspace)
-
-for _, ws in ipairs(hl.get_workspaces()) do
-    name_workspace(ws)
-end
-
 hl.monitor({
     output = "HDMI-A-1",
     mode = "preferred",
@@ -31,8 +21,28 @@ hl.monitor({
     scale = 1,
 })
 
-hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", default = true })
-hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-2", default = true })
+do
+    local names = {
+        [1] = "EMAC",
+        [2] = "1",
+        [3] = "2",
+        [4] = "3",
+        [5] = "4",
+        [6] = "5",
+        [7] = "6",
+        [8] = "7",
+        [9] = "8",
+        [10] = "9"
+    }
+
+    hl.workspace_rule({ workspace = "1",  monitor = "HDMI-A-1", default = true, default_name = names[1] })
+
+    for i = 2, 9 do
+        hl.workspace_rule({ workspace = tostring(i), default_name = names[i] })
+    end
+
+    hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-2", default = true, default_name = names[10] })
+end
 
 hl.env("XCURSOR_SIZE", "32")
 hl.env("HYPRCURSOR_SIZE", "32")

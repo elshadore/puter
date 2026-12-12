@@ -205,6 +205,11 @@ generate_direction_binds({
     right = "l",
 })
 
+hl.bind(mod .. " + period", hl.dsp.focus({ monitor = "right" }))
+hl.bind(mod .. " + comma", hl.dsp.focus({ monitor = "left" }))
+hl.bind(mod .. " + shift + period", hl.dsp.window.move({ monitor = "right" }))
+hl.bind(mod .. " + shift + comma", hl.dsp.window.move({ monitor = "left" }))
+
 hl.bind(mod .. " + n", hl.dsp.layout("cyclenext"))
 hl.bind(mod .. " + p", hl.dsp.layout("cycleprev"))
 

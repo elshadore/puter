@@ -99,6 +99,7 @@
     stow
     cargo
     rustc
+    rust-analyzer
     rustfmt
     zig
     zls

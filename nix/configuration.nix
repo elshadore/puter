@@ -99,7 +99,9 @@
     stow
     cargo
     rustc
+    rustfmt
     zig
+    zls
     python315
     gcc
     gdb
@@ -112,6 +114,7 @@
     hunspell
     hunspellDicts.en-gb-large
     networkmanagerapplet
+    lua-language-server
   ];
 
   networking.firewall.enable = true;

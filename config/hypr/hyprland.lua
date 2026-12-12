@@ -183,7 +183,7 @@ hl.bind(mod .. " + shift + slash", hl.dsp.exec_cmd("dunstctl close-all"))
 local function generate_direction_binds(map)
 	local function generate_direction_bind(key, direction)
         hl.bind(mod .. " + " .. key, hl.dsp.focus({ direction = direction }))
-        hl.bind(mod .. " + shift + " .. key, hl.dsp.window.swap({ direction = direction }))
+        hl.bind(mod .. " + shift + " .. key, hl.dsp.window.move({ direction = direction }))
         hl.bind(mod .. " + control + " .. key, hl.dsp.window.swap({ direction = direction }))
     end
     generate_direction_bind(map.left, "left")

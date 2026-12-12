@@ -88,7 +88,7 @@ PanelWindow {
 
                         Text {
                             anchors.centerIn: parent
-                            text: workspace.modelData.name
+                            text: workspace.modelData.id - 1
                             color: workspace.isFocused ? "#fcbcff" : "#9d969e"
                             font.family: "IosevkaNerdFontMono"
                             font.pixelSize: 14
@@ -100,7 +100,7 @@ PanelWindow {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: Hyprland.dispatch("workspace " + workspace.modelData.id)
+                            onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = ' + workspace.modelData.id + ' })')
                         }
                     }
                 }

@@ -22,28 +22,8 @@ hl.monitor({
     scale = 1,
 })
 
-do
-    local names = {
-        [1] = "0",
-        [2] = "1",
-        [3] = "2",
-        [4] = "3",
-        [5] = "4",
-        [6] = "5",
-        [7] = "6",
-        [8] = "7",
-        [9] = "8",
-        [10] = "9"
-    }
-
-    hl.workspace_rule({ workspace = "1",  monitor = "HDMI-A-1", default = true, default_name = names[1] })
-
-    for i = 2, 9 do
-        hl.workspace_rule({ workspace = tostring(i), default_name = names[i] })
-    end
-
-    hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-2", default = true, default_name = names[10] })
-end
+hl.workspace_rule({ workspace = "1",  monitor = "HDMI-A-1", default = true })
+hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-2", default = true })
 
 hl.env("XCURSOR_SIZE", "32")
 hl.env("HYPRCURSOR_SIZE", "32")

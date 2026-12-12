@@ -63,5 +63,15 @@
     (eshell-emit-prompt)
     (goto-char (point-max))))
 
+(defun eshell/cls ()
+  "`eshell' command to clear the terminal."
+  (let ((inhibit-read-only t))
+    (erase-buffer)))
+
+(defun eshell/clear ()
+  "`eshell' command to clear the terminal."
+  (let ((inhibit-read-only t))
+    (erase-buffer)))
+
 (provide 'adam-eshell)
 ;;; adam-eshell.el ends here

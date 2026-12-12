@@ -116,6 +116,7 @@
     hunspellDicts.en-gb-large
     networkmanagerapplet
     lua-language-server
+    sbcl
   ];
 
   networking.firewall.enable = true;

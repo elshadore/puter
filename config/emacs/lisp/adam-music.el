@@ -139,6 +139,7 @@
   (adam/mpd-init))
 
 (use-package emms
+  :demand t
   :bind (:map emms-browser-mode-map
               ("RET" . emms-browser-add-tracks-and-play))
   :config

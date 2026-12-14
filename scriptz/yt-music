@@ -1,41 +1,69 @@
-#!/bin/sh
+#!/usr/bin/env python3
 
-download() {
-    yt-dlp --no-playlist -f bestaudio -x --audio-format mp3 --audio-quality 330k "$1"
-}
+import argparse
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
 
-usage() {
-    echo "usage: $0 [-f <file>] [<youtube-url>]"
-    exit 1
-}
 
-while getopts "f:h" opt; do
-    case $opt in
-        f)
-            file="$OPTARG"
-            if [ ! -f "$file" ]; then
-                echo "error: file '$file' not found" >&2
-                exit 1
-            fi
-            grep -v '^\s*$' "$file" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | \
-                xargs -P "$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" -I {} \
-                yt-dlp --no-playlist -f bestaudio -x --audio-format mp3 --audio-quality 330k {}
-            exit 0
-            ;;
-        h)
-            usage
-            ;;
-        *)
-            usage
-            ;;
-    esac
-done
+def download(url):
+    cmd = [
+        "yt-dlp",
+        "--no-playlist",
+        "-f",
+        "bestaudio",
+        "-x",
+        "--audio-format",
+        "mp3",
+        "--audio-quality",
+        "330k",
+        url,
+    ]
+    result = subprocess.run(cmd)
+    return result.returncode
 
-shift $((OPTIND - 1))
 
-if [ "$#" -eq 1 ]; then
-    download "$1"
-else
-    usage
-fi
+def read_urls(path):
+    with open(path) as f:
+        urls = []
+        for line in f:
+            line = line.strip()
+            if line:
+                urls.append(line)
+        return urls
 
+
+def main():
+    parser = argparse.ArgumentParser(prog="yt-music", add_help=False)
+    parser.add_argument("-f", dest="file")
+    parser.add_argument("-h", dest="help", action="store_true")
+    parser.add_argument("url", nargs="?")
+    args = parser.parse_args()
+
+    if args.help:
+        print(f"usage: {parser.prog} [-f <file>] [<youtube-url>]")
+        return 0
+
+    if args.file:
+        if not os.path.isfile(args.file):
+            print(f"error: file '{args.file}' not found", file=sys.stderr)
+            return 1
+        urls = read_urls(args.file)
+        workers = os.cpu_count() or 4
+        code = 0
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for rc in pool.map(download, urls):
+                if rc != 0:
+                    code = rc
+        return code
+
+    if args.url:
+        return download(args.url)
+
+    print(f"usage: {parser.prog} [-f <file>] [<youtube-url>]")
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

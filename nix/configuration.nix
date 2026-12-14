@@ -78,6 +78,9 @@
       lxappearance
       tor-browser
       qbittorrent
+      desmume
+      bolt-launcher
+      vbam
     ];
   };
 
@@ -108,6 +111,7 @@
     zig
     zls
     python315
+    python3Packages.python-lsp-server
     gcc
     gdb
     clang

@@ -217,14 +217,16 @@
 
 (use-package agent-shell
   :config
-  (setq agent-shell-prefer-viewport-interaction t)
   (add-hook 'agent-shell-mode-hook 'adam/agent-shell-setup)
   (add-hook 'agent-shell-mode-hook 'adam/agent-shell-hook)
-  (add-hook 'agent-shell-viewport-view-mode-hook 'adam/agent-shell-viewport-hook)
-  (add-hook 'agent-shell-viewport-edit-mode-hook 'adam/agent-shell-viewport-hook)
   :bind
   (:map agent-shell-mode-map
-        ("C-c C-k" . agent-shell-clear-buffer))
+        ("RET" . nil)
+        ("C-n" . agent-shell-next-item)
+        ("C-p" . agent-shell-previous-item)
+        ("C-c C-c" . comint-send-input)
+        ("C-c C-k" . agent-shell-interrupt)
+        ("C-c C-l" . agent-shell-clear-buffer))
   (:map agent-shell-viewport-edit-mode-map
         ("M-n" . agent-shell-viewport-next-history)
         ("M-p" . agent-shell-viewport-previous-history))

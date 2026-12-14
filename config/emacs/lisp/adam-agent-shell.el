@@ -31,10 +31,11 @@
   :type 'boolean)
 
 (defcustom adam/agent-shell-notify-when-visible nil
-  "If non-nil, notify even when the agent-shell buffer is visible.
+  "If non-nil, notify even when the agent-shell buffer is focused.
 
 When nil (the default), notifications are suppressed while the
-agent-shell buffer is displayed in some window."
+agent-shell buffer is displayed in the selected window of a
+focused frame."
   :group 'adam/agent-shell
   :type 'boolean)
 
@@ -66,13 +67,20 @@ agent-shell buffer is displayed in some window."
         (map-nested-elt (agent-shell--state) '(:session :title)))
       (buffer-name)))
 
+(defun adam/agent-shell--buffer-focused-p (buffer)
+  "Return non-nil if BUFFER is displayed in a focused frame's selected window."
+  (when-let* ((window (get-buffer-window buffer t)))
+    (let ((frame (window-frame window)))
+      (and (eq window (frame-selected-window frame))
+           (not (null (frame-focus-state frame)))))))
+
 (defun adam/agent-shell-on-turn-complete (event)
   "Raise a desktop notification for a `turn-complete' EVENT."
   (when adam/agent-shell-notify-turn
     (let* ((data (map-elt event :data))
            (stop-reason (map-elt data :stop-reason))
-           (visible (get-buffer-window (current-buffer) t)))
-      (when (or adam/agent-shell-notify-when-visible (not visible))
+           (focused (adam/agent-shell--buffer-focused-p (current-buffer))))
+      (when (or adam/agent-shell-notify-when-visible (not focused))
         (adam/puter-notify
          adam/agent-shell-notify-title
          (format "%s (%s)"
@@ -83,8 +91,8 @@ agent-shell buffer is displayed in some window."
   "Raise a desktop notification for an `error' EVENT."
   (when adam/agent-shell-notify-error
     (let ((data (map-elt event :data))
-          (visible (get-buffer-window (current-buffer) t)))
-      (unless (and visible (not adam/agent-shell-notify-when-visible))
+          (focused (adam/agent-shell--buffer-focused-p (current-buffer))))
+      (unless (and focused (not adam/agent-shell-notify-when-visible))
         (adam/puter-notify
          adam/agent-shell-notify-title
          (format "Agent error %s: %s"
@@ -92,14 +100,10 @@ agent-shell buffer is displayed in some window."
                  (or (map-elt data :message) "unknown"))
          :urgency 'critical)))))
 
-(defun adam/agent-shell-viewport-hook ()
-  "Visual viewport configurations for `agent-shell'."
-  (visual-line-mode))
-
 (defun adam/agent-shell-hook ()
   "Visual shell configurations for `agent-shell'."
-  (visual-line-mode -1)
-  (adam-markdown-tools-mode -1))
+  (adam-markdown-tools-mode -1)
+  (visual-line-mode))
 
 (defun adam/agent-shell-setup ()
   "Subscribe to `agent-shell' events in the current buffer."

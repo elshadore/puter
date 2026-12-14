@@ -139,6 +139,8 @@
   (adam/mpd-init))
 
 (use-package emms
+  :bind (:map emms-browser-mode-map
+              ("RET" . emms-browser-add-tracks-and-play))
   :config
   (require 'emms-player-mpd)
   (require 'emms-browser)
@@ -151,6 +153,7 @@
   (setq emms-player-mpd-music-directory adam/music-dir)
   (setq emms-volume-change-amount 1)
   (setq emms-volume-change-function #'adam/mpd--callback-volume-change)
+  (setq emms-browser-default-browse-type 'info-title)
   (emms-mode-line-mode 1)
   (emms-playing-time-mode 1)
   (adam/mpd-on-init-function))

@@ -10,7 +10,12 @@
 (defun adam/goto-todos ()
   "Find the misc todos page."
   (interactive)
-  (find-file "~/adam/TODO.md"))
+  (find-file "~/adam/TODO.org"))
+
+(defun adam/goto-nixos-config ()
+  "Goto Nixos `configuration.nix'."
+  (interactive)
+  (find-file "~/puter/nix/configuration.nix"))
 
 (provide 'adam-goto)
 ;;; adam-goto.el ends here

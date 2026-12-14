@@ -37,6 +37,8 @@
   (add-to-list 'auto-mode-alist '("\\.sex\\'" . lisp-data-mode))
   (add-to-list 'auto-mode-alist '("\\.sexp\\'" . lisp-data-mode)))
 
+(put 'defexample 'lisp-indent-function 'defun)
+
 (use-package counsel
   :config
   (setq counsel-linux-app-format-function #'counsel-linux-app-format-function-name-pretty))
@@ -281,20 +283,20 @@
 
 (defun adam/org-hook ()
   "Hook for setting indentation on org-mode."
-  (org-indent-mode)
+  ;; (org-indent-mode)
   (visual-line-mode)
-  (flyspell-mode)
+  ;; (flyspell-mode)
   (writeroom-mode))
 
 (use-package org
   :config
   (add-hook 'org-mode-hook 'adam/org-hook)
-  (setq org-edit-src-content-indentation 0)
+  (setq org-src-content-indentation 0)
   (setq org-link-descriptive t)
   (setq org-log-done 'time)
   (setq org-log-into-drawer t)
   (setq org-imenu-depth 67)
-  (setq org-agenda-files '("~/adam/HOMEPAGE.org")))
+  (setq org-agenda-files '("~/adam/TODO.org")))
 
 (use-package org-bullets
   :after org

@@ -74,6 +74,8 @@
       ristretto
       nemo
       lxappearance
+      tor-browser
+      qbittorrent
     ];
   };
 
@@ -117,6 +119,7 @@
     networkmanagerapplet
     lua-language-server
     sbcl
+    cloc
   ];
 
   networking.firewall.enable = true;

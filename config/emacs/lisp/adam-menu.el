@@ -202,12 +202,14 @@ Goto
 -------------
 _i_: init file
 _z_: todos
+_c_: nixos config
 _l_: line
 
 "
   
   ("i" adam/goto-init-file)
   ("z" adam/goto-todos)
+  ("c" adam/goto-nixos-config)
   ("l" goto-line)
   ("RET" nil "quit" :color blue)
   ("q" nil "quit" :color blue))

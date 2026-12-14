@@ -12,6 +12,11 @@
   (interactive)
   (find-file "~/adam/TODO.org"))
 
+(defun adam/goto-emacs-lisp ()
+  "Goto my Emacs Lisp directory."
+  (interactive)
+  (find-file "~/puter/config/emacs/lisp/"))
+
 (defun adam/goto-nixos-config ()
   "Goto Nixos `configuration.nix'."
   (interactive)

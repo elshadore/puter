@@ -120,6 +120,7 @@ _i_: internet
 _e_: emoji
 _r_: grep
 ___: regex
+_l_: line
 _m_: man
 
 "
@@ -134,6 +135,7 @@ _m_: man
   ("r" rgrep)
   ("i" adam/internet-search)
   ("_" query-replace-regexp)
+  ("l" goto-line)
   ("m" man)
   ("RET" nil "quit" :color blue)
   ("q" nil "quit" :color blue))
@@ -209,8 +211,8 @@ _l_: line
   
   ("i" adam/goto-init-file)
   ("z" adam/goto-todos)
+  ("l" adam/goto-emacs-lisp)
   ("c" adam/goto-nixos-config)
-  ("l" goto-line)
   ("RET" nil "quit" :color blue)
   ("q" nil "quit" :color blue))
 

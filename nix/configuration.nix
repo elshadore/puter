@@ -122,6 +122,7 @@
     lua-language-server
     sbcl
     cloc
+    yt-dlp
   ];
 
   networking.firewall.enable = true;

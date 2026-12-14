@@ -152,7 +152,8 @@
   (setq emms-volume-change-amount 1)
   (setq emms-volume-change-function #'adam/mpd--callback-volume-change)
   (emms-mode-line-mode 1)
-  (emms-playing-time-mode 1))
+  (emms-playing-time-mode 1)
+  (adam/mpd-on-init-function))
 
 (provide 'adam-music)
 ;;; adam-music.el ends here

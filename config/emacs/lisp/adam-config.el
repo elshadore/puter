@@ -198,7 +198,13 @@
 
 (use-package magit
   :bind (:map magit-mode-map
-              ("L" . magit-log)))
+              ("L" . magit-log)
+              :map magit-status-mode-map
+              ("X" . magit-discard)
+              ("x" . magit-discard)
+              :map magit-diff-mode-map
+              ("X" . magit-discard)
+              ("x" . magit-discard)))
 
 ;; (use-package magit-todos
 ;;   :after magit

@@ -38,6 +38,8 @@
 
   services.printing.enable = true;
 
+  services.tumbler.enable = true;
+
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   

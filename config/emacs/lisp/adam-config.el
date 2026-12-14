@@ -74,8 +74,7 @@
   (setq ivy-re-builders-alist '((t . adam/fuzzy-re-builder)))
   ;; Disabling the regex inserts at the start of the prompt => ("^" "^+") ect..
   (setq ivy-initial-inputs-alist nil)
-  (ivy-mode 1)
-  )
+  (ivy-mode 1))
 
 (use-package ivy-rich
   :after ivy)
@@ -469,6 +468,12 @@
           ("blend" . "blender"))))
 
 (use-package dired-hide-dotfiles)
+
+(use-package music-meta-mode
+  :straight (music-meta-mode :type git :host github :repo "elshadore/music-meta-mode")
+  :config
+  (add-hook 'dired-open-functions #'dired-open-call-function-by-extension)
+  (add-to-list 'dired-open-extensions-elisp '("mp3" . music-meta-open)))
 
 (use-package sudo-edit)
 

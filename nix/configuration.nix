@@ -122,6 +122,7 @@
     lua-language-server
     sbcl
     cloc
+    ffmpeg
     yt-dlp
   ];
 

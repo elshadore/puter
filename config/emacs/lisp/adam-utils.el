@@ -330,7 +330,8 @@ Moves to the next line and joins it back, trimming whitespace."
 (defun adam/C-c-C-a ()
   "Evaluate the entire buffer and give it a flash for good measure."
   (interactive)
-  (adam/flash-eval-region (point-min) (point-max)))
+  (adam/flash-region (point-min) (point-max))
+  (eval-buffer))
 
 (defun adam/clipboard-kill-line-or-fold ()
   "Kill line to clipboard. If the line has a folded region, kill the entire fold."

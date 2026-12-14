@@ -7,12 +7,13 @@
         width = "(300, 300)";
         height = "(0, 800)";
         offset = "(6, 34)";
-        origin = "bottom-right";
+        origin = "top-right";
         follow = "mouse";
         monitor = 1;
         padding = 12;
         horizontal_padding = 12;
-        frame_width = 1;
+        frame_width = 2;
+        corner_radius = 5;
         gap_size = 8;
         markup = "full";
         format = "<b>%s</b>\\n%b";

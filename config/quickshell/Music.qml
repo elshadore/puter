@@ -38,7 +38,7 @@ RowLayout {
 
         const timeLine = lines.find(l => l.includes("/") && (l.includes("[playing]") || l.includes("[paused]")))
         if (timeLine) {
-            const match = timeLine.match(/([\d:]+\/[\d:]+)/)
+            const match = timeLine.match(/(\d+:[0-9:]*\d+\/\d+:[0-9:]*\d+)/)
             root.mpdTime = match ? "[" + match[1] + "]" : ""
         } else {
             root.mpdTime = ""
@@ -87,7 +87,9 @@ RowLayout {
         text: root.mpdPlaying ? "" : ""
         color: "#fcbcff"
         font.family: "IosevkaNerdFontMono"
-        font.pixelSize: 13
+        font.pixelSize: 18
+        width: 20
+        horizontalAlignment: Text.AlignHCenter
 
         MouseArea {
             anchors.fill: parent

@@ -41,10 +41,10 @@ in
       };
       window = {
         background-color = mkLiteral "@adam-bg";
-        border-color = mkLiteral "@adam-bg";
         location = mkLiteral "center";
+        border-color = mkLiteral "@adam-red";
         border = mkLiteral "2px";
-        border-radius = mkLiteral "12px";
+        border-radius = mkLiteral "8px";
       };
       scrollbar = {
         handle-color = mkLiteral "@adam-red";

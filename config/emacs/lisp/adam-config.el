@@ -357,15 +357,17 @@
   (adam/add-lsp-hook 'zig-mode-hook))
 
 (defun adam/rust-fixup ()
+  "Better fixup and formatting function for rust."
   (interactive)
-  (adam/shell "cargo fix --allow-dirty --allow-staged && cargo fmt --all"))
+  (projectile-compile-project "cargo fix --allow-dirty --allow-staged && cargo fmt --all"))
 
 (use-package rust-mode
+  :bind (:map rust-mode-map
+              ("C-c C-f" . adam/rust-fixup))
   :config
   (setq rust-rustfmt-switches '("--edition" "2024"))
   (add-hook 'rust-mode-hook (lambda () (prettify-symbols-mode -1)))
-  (adam/add-lsp-hook 'rust-mode-hook)
-  (adam/add-fixup 'rust-cargo 'adam/rust-fixup))
+  (adam/add-lsp-hook 'rust-mode-hook))
 
 (use-package go-mode
   :config
@@ -377,8 +379,7 @@
   (setq lua-indent-level 4)
   (setq lua-indent-nested-block-content-align nil)
   ;; This is for Nixos reasons...
-  (with-eval-after-load 'lsp-lua
-    (setq lsp-clients-lua-language-server-command '("lua-language-server"))))
+  (setq lsp-clients-lua-language-server-command '("lua-language-server")))
 
 (use-package nix-mode)
 

@@ -479,10 +479,6 @@ If region is active, replace it with the yanked text."
             do (progn
                   ,@body)))
 
-(defmacro adam/anti-mode (mode)
-  "Creates a macro to toggle a mode MODE, but negates the argument to produce the opposite toggle."
-  `(lambda (enable) (funcall ',mode (- enable))))
-
 (defun adam/buffer-grep ()
   "Grep the current buffer."
    (interactive)
@@ -589,15 +585,6 @@ If region is active, replace it with the yanked text."
   (if (meow-motion-mode-p)
       (meow-normal-mode)
     (meow-motion-mode)))
-
-(defun adam/zombie-command (cmd)
-  "Run a command CMD like `async-shell-command', but spawn it as a zombie process.
-Does not kill the process when `emacs' closes."
-  (interactive (list (read-shell-command "Zombie: ")))
-  (start-process-shell-command
-   (format "zombie: %s" cmd)
-   nil
-   (format "setsid nohup sh -c '%s' > /tmp/zombie.log 2>&1 < /dev/null &" cmd)))
 
 (defun adam/zombie-command (cmd)
   "Run a command CMD like `async-shell-command', but spawn it as a zombie process.

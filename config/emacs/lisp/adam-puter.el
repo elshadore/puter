@@ -2,18 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-(defun adam/puter-linkup ()
-  "Linked Up! Sneed it or Keep it?"
-  (interactive)
-  (start-process-shell-command "linkup!" nil "puter-linkup")
-  (message "Linked Up! Sneed it or Keep it?"))
-
-(defun adam/puter-xsettings ()
-  "Apply XSettings."
-  (interactive)
-  (start-process-shell-command "xsettings" nil "puter-xsettings")
-  (message "XSettings Applied!"))
-
 (defun adam/puter-spawn-app ()
   "Spawn a Linux App."
   (interactive)

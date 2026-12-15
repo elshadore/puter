@@ -2,6 +2,8 @@
 ;;; Commentary:
 ;;; Code:
 
+(require 'json)
+
 (defvar adam/auth-file "~/adam/castle/auth.json")
 
 (defun adam/lookup-auth (auth-sym)
@@ -17,26 +19,11 @@
 (defun adam/fuzzy-find ()
   "Fuzzy find based on the contents of the current buffer."
   (interactive)
-  (if-let ((a (assoc major-mode adam/fuzzy-find-alist)))
+  (if-let* ((a (assoc major-mode adam/fuzzy-find-alist)))
       (call-interactively (cdr a))
-    (if-let ((b (assoc t adam/fuzzy-find-alist)))
+    (if-let* ((b (assoc t adam/fuzzy-find-alist)))
         (call-interactively (cdr b))
-      (error "no fallback value found"))))
-
-(defvar adam/fixup-list nil
-  "Assocation list of projectile project types and functions to be run on `fixup'.")
-
-(defun adam/add-fixup (project-type func)
-  (push (cons project-type func) adam/fixup-list))
-
-(defun adam/fixup ()
-  (interactive)
-  (if-let* ((proj-type (projectile-project-type))
-            (fixup (assoc proj-type adam/fixup-list)))
-      (progn
-        (message "Fixup: %S" proj-type)
-        (funcall (cdr fixup)))
-    (message "No fixup available for project type: %S" proj-type)))
+      (error "No fallback value found"))))
 
 (defvar adam/lsp-enabled t)
 
@@ -44,12 +31,6 @@
   "Add a hook HOOK to lsp mode, if lsp mode is enabled."
   (when adam/lsp-enabled
     (add-hook hook 'lsp-mode)))
-
-;; (defun adam/find-file-follow-symlinks (orig &rest args)
-;;   "Advice for `find-file', to follow symlinks correctly."
-;;   (apply orig (file-truename (car args)) (cdr args)))
-
-;; (advice-add 'find-file :around #'adam/find-file-follow-symlinks)
 
 (define-minor-mode adam-mode
   "Adam global mode for Adam based sheringans!"

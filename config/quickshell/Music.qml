@@ -39,7 +39,7 @@ RowLayout {
         const timeLine = lines.find(l => l.includes("/") && (l.includes("[playing]") || l.includes("[paused]")))
         if (timeLine) {
             const match = timeLine.match(/([\d:]+\/[\d:]+)/)
-            root.mpdTime = match ? match[1] : ""
+            root.mpdTime = match ? "[" + match[1] + "]" : ""
         } else {
             root.mpdTime = ""
         }
@@ -50,6 +50,17 @@ RowLayout {
         command: ["sh", "-c", "mpc -h \"${MPD_HOST:-localhost}\" -p \"${MPD_PORT:-6969}\" -f '%title%\t%artist%' current 2>/dev/null; printf '\\n---\\n'; mpc -h \"${MPD_HOST:-localhost}\" -p \"${MPD_PORT:-6969}\" status 2>/dev/null"]
         stdout: StdioCollector {
             onStreamFinished: root.updateMpd(this.text)
+        }
+    }
+
+    Process {
+        id: mpdToggle
+        command: ["sh", "-c", "mpc -h \"${MPD_HOST:-localhost}\" -p \"${MPD_PORT:-6969}\" toggle >/dev/null 2>&1"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (!mpdPoll.running)
+                    mpdPoll.running = true
+            }
         }
     }
 
@@ -71,27 +82,19 @@ RowLayout {
         onTriggered: root.vizTick += 1
     }
 
-    Row {
+    Text {
         Layout.alignment: Qt.AlignVCenter
-        spacing: 2
+        text: root.mpdPlaying ? "" : ""
+        color: "#fcbcff"
+        font.family: "IosevkaNerdFontMono"
+        font.pixelSize: 13
 
-        Repeater {
-            model: 5
-
-            delegate: Item {
-                required property int index
-                width: 3
-                height: 14
-
-                Rectangle {
-                    anchors.bottom: parent.bottom
-                    width: 3
-                    radius: 1
-                    color: "#fcbcff"
-                    height: root.mpdPlaying
-                        ? 4 + (10 * ((Math.sin((root.vizTick / (2.2 + index * 0.45)) + index * 0.9) + 1) / 2))
-                        : 4
-                }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: {
+                if (!mpdToggle.running)
+                    mpdToggle.running = true
             }
         }
     }
@@ -117,5 +120,30 @@ RowLayout {
         font.family: "IosevkaNerdFontMono"
         font.pixelSize: 13
         visible: root.mpdTime.length > 0
+    }
+
+    Row {
+        Layout.alignment: Qt.AlignVCenter
+        spacing: 2
+
+        Repeater {
+            model: 5
+
+            delegate: Item {
+                required property int index
+                width: 3
+                height: 14
+
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    width: 3
+                    radius: 1
+                    color: "#fcbcff"
+                    height: root.mpdPlaying
+                        ? 4 + (10 * ((Math.sin((root.vizTick / (2.2 + index * 0.45)) + index * 0.9) + 1) / 2))
+                        : 4
+                }
+            }
+        }
     }
 }

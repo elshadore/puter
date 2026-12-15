@@ -41,9 +41,9 @@ in
       };
       window = {
         background-color = mkLiteral "@adam-bg";
-        border-color = mkLiteral "@adam-red";
+        border-color = mkLiteral "@adam-bg";
         location = mkLiteral "center";
-        border = mkLiteral "1px";
+        border = mkLiteral "2px";
         border-radius = mkLiteral "12px";
       };
       scrollbar = {

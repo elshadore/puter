@@ -173,8 +173,6 @@
   :defer t
   :config
   (setq eshell-banner-message "")
-  (define-key eshell-mode-map (kbd "C-c C-f") #'eshell-list-history)
-  (define-key eshell-mode-map (kbd "C-c C-l") #'adam/eshell-clear)
   (mapc (lambda (alias) (defalias (car alias) (cdr alias)))
         '((ll . (lambda () (eshell/ls '-lah)))
           (dir . dired)

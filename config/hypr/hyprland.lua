@@ -177,7 +177,7 @@ hl.bind(mod .. " + f", hl.dsp.window.fullscreen({ mode = "fullscreen", action = 
 hl.bind(mod .. " + e", hl.dsp.exec_cmd("emacs"))
 hl.bind(mod .. " + semicolon", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
 hl.bind(mod .. " + m", hl.dsp.exec_cmd("rofi -show window -show-icons"))
-hl.bind(mod .. " + Insert", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 1 -p clipboard | cliphist decode | wl-copy"))
+hl.bind(mod .. " + Insert", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 -p clipboard | cliphist decode | wl-copy"))
 hl.bind(mod .. " + slash", hl.dsp.exec_cmd("dunstctl close"))
 hl.bind(mod .. " + shift + slash", hl.dsp.exec_cmd("dunstctl close-all"))
 

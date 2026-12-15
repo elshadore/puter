@@ -69,6 +69,7 @@
       kitty
       alacritty
       mpd
+      mpc
       opencode
       krita
       gimp

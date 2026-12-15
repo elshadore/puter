@@ -62,6 +62,7 @@
       steamcmd
       dunst
       wl-clipboard
+      cliphist
       hyprland
       hyprpaper
       quickshell

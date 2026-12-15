@@ -2,6 +2,7 @@
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user restart quickshell.service")
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("emacs", { workspace = "1 silent" })
     hl.exec_cmd("firefox", { workspace = "2 silent" })
@@ -177,6 +178,7 @@ hl.bind(mod .. " + f", hl.dsp.window.fullscreen({ mode = "fullscreen", action = 
 hl.bind(mod .. " + e", hl.dsp.exec_cmd("emacs"))
 hl.bind(mod .. " + semicolon", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
 hl.bind(mod .. " + m", hl.dsp.exec_cmd("rofi -show window -show-icons"))
+hl.bind(mod .. " + Insert", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 1 -p clipboard | cliphist decode | wl-copy"))
 hl.bind(mod .. " + slash", hl.dsp.exec_cmd("dunstctl close"))
 hl.bind(mod .. " + shift + slash", hl.dsp.exec_cmd("dunstctl close-all"))
 

@@ -20,7 +20,7 @@
       graph_symbol_proc = "default";
       shown_boxes = "cpu mem net proc";
       update_ms = 1000;
-      proc_sorting = "pid";
+      proc_sorting = "cpu direct";
       proc_reversed = false;
       proc_tree = false;
       proc_colors = true;

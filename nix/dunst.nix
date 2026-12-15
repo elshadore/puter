@@ -6,7 +6,7 @@
         font = "IosevkaNerdFontMono 10";
         width = "(300, 300)";
         height = "(0, 800)";
-        offset = "(16, 24)";
+        offset = "(24, 24)";
         origin = "top-right";
         follow = "mouse";
         monitor = 1;

@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   puter-config = "${config.home.homeDirectory}/puter/config";
@@ -9,6 +9,8 @@ in
     ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/init.el";
     ".emacs.d/early-init.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/early-init.el";
     ".emacs.d/custom.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/custom.el";
+    ".emacs.d/tree-sitter/libtree-sitter-qmljs.so".source =
+      "${(pkgs.emacsPackages.treesit-grammars.with-grammars (g: [ g.tree-sitter-qmljs ]))}/lib/libtree-sitter-qmljs.so";
   } // lib.mapAttrs' (name: _: lib.nameValuePair ".emacs.d/lisp/${name}" {
     source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/lisp/${name}";
   }) (builtins.readDir ../config/emacs/lisp);

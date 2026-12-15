@@ -385,8 +385,9 @@
 
 (use-package qml-ts-mode
   :straight (qml-ts-mode :type git :host github :repo "xhcoding/qml-ts-mode")
+  :init
+  (add-to-list 'treesit-extra-load-path (expand-file-name "tree-sitter" user-emacs-directory))
   :config
-  (add-to-list 'treesit-extra-load-path "/usr/lib/tree-sitter-qmljs")
   (add-hook 'qml-ts-mode-hook (lambda () (setq-local electric-indent-chars '(?\n ?\( ?\) ?{ ?} ?\[ ?\] ?\; ?,)))))
 
 (use-package js

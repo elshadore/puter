@@ -1,7 +1,10 @@
 { config, pkgs, ... }:
 
 { 
-  imports = [ <home-manager/nixos> ];
+  imports = [
+    <home-manager/nixos>
+    ./firefox.nix
+  ];
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
@@ -89,8 +92,6 @@
       nerd-fonts.jetbrains-mono
       noto-fonts-color-emoji
   ];
-
-  programs.firefox.enable = true;
 
   programs.hyprland.enable = true;
 

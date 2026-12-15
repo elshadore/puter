@@ -28,6 +28,7 @@
    '("f" . adam/finder/body)
    '("l" . adam/launcher/body)
    '("z" . adam/goto/body)
+   '("a" . adam/agent-menu/body)
    '("<SPC>" . adam/M-x)
    '("d d" . kill-whole-line)
    '("." . adam/find-file-new)

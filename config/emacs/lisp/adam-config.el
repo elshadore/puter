@@ -169,9 +169,10 @@
   (yas-global-mode 1))
 
 (use-package eshell
+  :bind (:map eshell-mode-map
+              ("C-c C-l" . adam/eshell-clear))
   :config
   (setq eshell-banner-message "")
-  (define-key eshell-mode-map (kbd "C-l") #'adam/eshell-clear)
   (mapc (lambda (alias) (defalias (car alias) (cdr alias)))
         '((ll . (lambda () (eshell/ls '-lah)))
           (dir . dired)
@@ -261,8 +262,8 @@
   :config
   (setopt writeroom-maximize-window nil)
   (setopt writeroom-width 120)
-  (setopt writeroom-local-effects (list (adam/anti-mode display-line-numbers-mode)
-                                        (adam/anti-mode git-gutter-mode)))
+  (setopt writeroom-local-effects (list (lambda (x) (display-line-numbers-mode (- x)))
+                                        (lambda (x) (git-gutter-mode (- x)))))
   (setopt writeroom-global-effects '(writeroom-set-alpha
                                      writeroom-set-menu-bar-lines
                                      writeroom-set-tool-bar-lines

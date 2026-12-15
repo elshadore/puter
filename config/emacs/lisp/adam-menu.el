@@ -167,7 +167,6 @@ _s_: symbols
 _b_: buffer
 _p_: processes
 _d_: diagnostics
-_a_: agent shell
 _e_: eshell
 _E_: eshell new
 _h_: eshell home
@@ -177,7 +176,6 @@ _l_: elisp shell
 _g_: git status
 _G_: git diff
 _m_: email
-_?_: cheatsheet
 
 "
   ("s" lsp-treemacs-symbols)
@@ -193,8 +191,18 @@ _?_: cheatsheet
   ("?" meow-cheatsheet)
   ("p" list-processes)
   ("P" run-python)
-  ("a" agent-shell)
   ("m" mu4e)
+  ("RET" nil "quit" :color blue)
+  ("q" nil "quit" :color blue))
+
+(defhydra adam/agent-menu (:hint nil :exit t)
+  "
+Agent Menu
+-------------
+_n_: new shell
+
+"
+  ("n" agent-shell)
   ("RET" nil "quit" :color blue)
   ("q" nil "quit" :color blue))
 

@@ -20,6 +20,7 @@ A collection of miscellaneous config files to be symlinked with [linkup.nix](./n
 - emacs
 - hyprland
 - quickshell
+- gdb
 
 ## 🧻 [Scriptz](./scriptz/)
 Some miscellaneous system scriptz. The scriptz directory enabled in the path.

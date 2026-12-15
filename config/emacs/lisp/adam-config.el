@@ -170,6 +170,7 @@
 
 (use-package eshell
   :bind (:map eshell-mode-map
+              ("C-c C-f" . eshell-list-history)
               ("C-c C-l" . adam/eshell-clear))
   :config
   (setq eshell-banner-message "")

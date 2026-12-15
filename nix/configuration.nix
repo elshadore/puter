@@ -84,6 +84,7 @@
       desmume
       bolt-launcher
       vbam
+      prismlauncher
     ];
   };
 

@@ -16,7 +16,6 @@ RowLayout {
 
     Layout.alignment: Qt.AlignVCenter
     spacing: 8
-    visible: mpdActive
 
     function updateMpd(text) {
         const parts = text.split("\n---\n")
@@ -105,7 +104,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         text: {
             const parts = [root.mpdTitle, root.mpdArtist].filter(s => s.length > 0)
-            return parts.join(" - ")
+            return root.mpdActive && parts.length > 0 ? parts.join(" - ") : "??? - ???"
         }
         color: "#9d969e"
         font.family: "IosevkaNerdFontMono"
@@ -117,11 +116,10 @@ RowLayout {
 
     Text {
         Layout.alignment: Qt.AlignVCenter
-        text: root.mpdTime
+        text: root.mpdActive && root.mpdTime.length > 0 ? root.mpdTime : "[--:--/--:--]"
         color: "#fcbcff"
         font.family: "IosevkaNerdFontMono"
         font.pixelSize: 13
-        visible: root.mpdTime.length > 0
     }
 
     Row {

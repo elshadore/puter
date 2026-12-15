@@ -62,7 +62,6 @@ PanelWindow {
 
             Item {
                 implicitWidth: 10
-                visible: music.active
             }
 
             Music {
@@ -90,7 +89,7 @@ PanelWindow {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, parent.width - 2 * Math.max(workspaces.width + (music.active ? music.width + 16 : 0), clock.width + tray.width + 6) - 32)
+            width: Math.min(implicitWidth, parent.width - 2 * Math.max(workspaces.width + music.width + 16, clock.width + tray.width + 6) - 32)
             text: bar.activeWindow?.title ?? ""
             color: "#eee7f0"
             font.family: "IosevkaNerdFontMono"

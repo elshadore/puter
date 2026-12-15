@@ -169,11 +169,12 @@
   (yas-global-mode 1))
 
 (use-package eshell
-  :bind (:map eshell-mode-map
-              ("C-c C-f" . eshell-list-history)
-              ("C-c C-l" . adam/eshell-clear))
+  :straight nil
+  :defer t
   :config
   (setq eshell-banner-message "")
+  (define-key eshell-mode-map (kbd "C-c C-f") #'eshell-list-history)
+  (define-key eshell-mode-map (kbd "C-c C-l") #'adam/eshell-clear)
   (mapc (lambda (alias) (defalias (car alias) (cdr alias)))
         '((ll . (lambda () (eshell/ls '-lah)))
           (dir . dired)
@@ -181,10 +182,9 @@
           (cls . adam/eshell-clear))))
 
 (use-package eshell-syntax-highlighting
-  :after
-  eshell
+  :after esh-mode
   :config
-  (eshell-syntax-highlighting-global-mode 1))
+  (eshell-syntax-highlighting-global-mode +1))
 
 (use-package eshell-prompt-extras
   :config

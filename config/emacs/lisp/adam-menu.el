@@ -212,6 +212,7 @@ Goto
 -------------
 _i_: init file
 _z_: todos
+_t_: project todos
 _c_: nixos config
 _l_: line
 
@@ -219,6 +220,7 @@ _l_: line
   
   ("i" adam/goto-init-file)
   ("z" adam/goto-todos)
+  ("t" adam/goto-project-todos)
   ("l" adam/goto-emacs-lisp)
   ("c" adam/goto-nixos-config)
   ("RET" nil "quit" :color blue)

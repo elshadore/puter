@@ -21,10 +21,23 @@
   "Get the next valid number for a new `eshell' buffer"
   (1+ (seq-reduce #'max (adam/eshell-get-all-eshell-buffer-numbers) -1)))
 
+(defun adam/eshell-sudo-auth ()
+  "Cache sudo credentials for the current Emacs session."
+  (interactive)
+  (unless (zerop (process-file "sudo" nil nil nil "-n" "-v"))
+    (let ((pass (read-passwd "sudo password: "))
+          (proc (make-process :name "sudo-auth"
+                              :command '("sudo" "-S" "-v")
+                              :connection-type 'pipe
+                              :noquery t)))
+      (process-send-string proc (concat pass "\n"))
+      (process-send-eof proc))))
+
 (defun adam/eshell-buffer-silent (n)
   "Create an eshell buffer silently."
   (let ((buf (get-buffer-create (format "*eshell*<%d>" n))))
     (with-current-buffer buf (eshell-mode))
+    (adam/eshell-sudo-auth)
     buf))
 
 (defun adam/eshell-new ()

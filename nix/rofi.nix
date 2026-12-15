@@ -44,6 +44,7 @@ in
         border-color = mkLiteral "@adam-red";
         location = mkLiteral "center";
         border = mkLiteral "1px";
+        border-radius = mkLiteral "12px";
       };
       scrollbar = {
         handle-color = mkLiteral "@adam-red";

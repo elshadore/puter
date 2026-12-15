@@ -12,6 +12,13 @@
   (interactive)
   (find-file "~/adam/TODO.org"))
 
+(defun adam/goto-project-todos ()
+  "Goto the project's TODO.org, or the misc todos page."
+  (interactive)
+  (if (projectile-project-p)
+      (find-file (expand-file-name "TODO.org" (projectile-project-root)))
+    (adam/goto-todos)))
+
 (defun adam/goto-emacs-lisp ()
   "Goto my Emacs Lisp directory."
   (interactive)

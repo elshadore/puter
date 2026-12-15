@@ -376,6 +376,7 @@
   (adam/add-lsp-hook 'lua-mode-hook)
   (setq lua-indent-level 4)
   (setq lua-indent-nested-block-content-align nil)
+  ;; This is for Nixos reasons...
   (with-eval-after-load 'lsp-lua
     (setq lsp-clients-lua-language-server-command '("lua-language-server"))))
 

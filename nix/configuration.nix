@@ -125,6 +125,8 @@
     btop
     htop-vim
     enchant
+    hunspell
+    hunspellDicts.en_GB-large
     networkmanagerapplet
     lua-language-server
     sbcl

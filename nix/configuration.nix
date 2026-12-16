@@ -124,8 +124,7 @@
     gnumake
     btop
     htop-vim
-    hunspell
-    hunspellDicts.en-gb-large
+    enchant
     networkmanagerapplet
     lua-language-server
     sbcl

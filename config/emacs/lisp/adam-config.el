@@ -247,13 +247,12 @@
   (add-hook 'js2-mode-hook 'ac-js2-mode)
   (adam/add-lsp-hook 'js-mode-hook))
 
-(use-package flyspell
-  :straight t
+(use-package jinx
+  :bind
+  (("M-s" . jinx-correct)
+   ("M-S" . jinx-languages))
   :config
-  ;; with hunspell we also need to install the correct dictionary
-  ;; yay -S hunspell-en_GB
-  (setq ispell-program-name "hunspell")
-  (setq ispell-dictionary "en_GB"))
+  (add-hook 'emacs-startup-hook #'global-jinx-mode))
 
 (use-package visual-fill-column)
 
@@ -292,8 +291,8 @@
   "Hook for setting indentation on org-mode."
   ;; (org-indent-mode)
   (visual-line-mode)
-  ;; (flyspell-mode)
-  (writeroom-mode))
+  (writeroom-mode)
+  (setq-local company-backends '((company-ispell company-capf company-dabbrev))))
 
 (use-package org
   :config

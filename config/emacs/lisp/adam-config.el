@@ -248,6 +248,8 @@
   (adam/add-lsp-hook 'js-mode-hook))
 
 (use-package jinx
+  :straight nil
+  :load-path "~/.emacs.d/nix-jinx"
   :bind
   (("M-s" . jinx-correct)
    ("M-S" . jinx-languages))

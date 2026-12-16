@@ -252,9 +252,7 @@
   :load-path "~/.emacs.d/nix-jinx"
   :bind
   (("M-s" . jinx-correct)
-   ("M-S" . jinx-languages))
-  :config
-  (add-hook 'emacs-startup-hook #'global-jinx-mode))
+   ("M-S" . jinx-languages)))
 
 (use-package visual-fill-column)
 
@@ -272,7 +270,6 @@
 
 (defun adam/markdown-hook ()
   (visual-line-mode)
-  ;; (flyspell-mode)
   (writeroom-mode)
   (adam-markdown-tools-mode))
 
@@ -290,11 +287,11 @@
 (use-package markdown-indent-mode)
 
 (defun adam/org-hook ()
-  "Hook for setting indentation on org-mode."
+  "Hook for setting indentation on `org-mode'."
   ;; (org-indent-mode)
   (visual-line-mode)
   (writeroom-mode)
-  (setq-local company-backends '((company-ispell company-capf company-dabbrev))))
+  (jinx-mode))
 
 (use-package org
   :config

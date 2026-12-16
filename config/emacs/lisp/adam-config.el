@@ -125,6 +125,24 @@
 
 (global-company-mode 1)
 
+(use-package company-ispell
+  :straight nil
+  :config
+  (setenv "PKG_CONFIG_PATH"
+        (concat "/run/current-system/sw/lib/pkgconfig:"
+                (or (getenv "PKG_CONFIG_PATH") "")))
+(setq ispell-program-name "hunspell")
+  (setq ispell-dictionary "en_GB")
+  (setq ispell-alternate-dictionary "/run/current-system/sw/share/dict/wbritish.90")
+  (setq company-ispell-dictionary ispell-alternate-dictionary)
+  (setq company-backends (append company-backends '(company-ispell))))
+
+(use-package jinx
+  :straight (:host github :repo "minad/jinx")
+  :hook ((org-mode . jinx-mode))
+  :config
+  (setq jinx-languages "en_GB"))
+
 (use-package hydra)
 
 (use-package flash)

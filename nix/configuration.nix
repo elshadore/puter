@@ -126,8 +126,11 @@
     pkg-config
     btop
     htop-vim
+    enchant
+    enchant.dev
     hunspell
     hunspellDicts.en_GB-large
+    scowl
     networkmanagerapplet
     lua-language-server
     sbcl

@@ -121,21 +121,18 @@
         ("RET" . nil))
   :config
   (setq company-minimum-prefix-length 1)
-  (setq company-idle-delay 0.0))
-
-(global-company-mode 1)
-
-(use-package company-ispell
-  :straight nil
-  :config
+  (setq company-idle-delay 0.0)
+  
   (setenv "PKG_CONFIG_PATH"
-        (concat "/run/current-system/sw/lib/pkgconfig:"
-                (or (getenv "PKG_CONFIG_PATH") "")))
-(setq ispell-program-name "hunspell")
+          (concat "/run/current-system/sw/lib/pkgconfig:"
+                  (or (getenv "PKG_CONFIG_PATH") "")))
+  (setq ispell-program-name "hunspell")
   (setq ispell-dictionary "en_GB")
   (setq ispell-alternate-dictionary "/run/current-system/sw/share/dict/wbritish.90")
   (setq company-ispell-dictionary ispell-alternate-dictionary)
   (setq company-backends (append company-backends '(company-ispell))))
+
+(global-company-mode 1)
 
 (use-package jinx
   :straight (:host github :repo "minad/jinx")
@@ -426,8 +423,7 @@
 
 (use-package flycheck
   :config
-  (add-hook 'flycheck-error-list-mode-hook 'adam/flycheck-error-list-hook)
-  (flycheck-disabled-checkers '(org-lint)))
+  (add-hook 'flycheck-error-list-mode-hook 'adam/flycheck-error-list-hook))
 
 (use-package lsp-mode
   :init

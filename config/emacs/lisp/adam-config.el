@@ -121,21 +121,14 @@
         ("RET" . nil))
   :config
   (setq company-minimum-prefix-length 1)
-  (setq company-idle-delay 0.0)
-  
-  (setenv "PKG_CONFIG_PATH"
-          (concat "/run/current-system/sw/lib/pkgconfig:"
-                  (or (getenv "PKG_CONFIG_PATH") "")))
-  (setq ispell-program-name "hunspell")
-  (setq ispell-dictionary "en_GB")
-  (setq ispell-alternate-dictionary "/run/current-system/sw/share/dict/wbritish.90")
-  (setq company-ispell-dictionary ispell-alternate-dictionary)
-  (setq company-backends (append company-backends '(company-ispell))))
+  (setq company-idle-delay 0.0))
 
 (global-company-mode 1)
 
 (use-package jinx
   :straight (:host github :repo "minad/jinx")
+  :bind (("M-s" . jinx-correct)
+         ("M-S" . jinx-languages))
   :hook ((org-mode . jinx-mode))
   :config
   (setq jinx-languages "en_GB"))

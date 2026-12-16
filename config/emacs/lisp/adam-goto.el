@@ -16,7 +16,10 @@
   "Goto the project's TODO.org, or the misc todos page."
   (interactive)
   (if (projectile-project-p)
-      (find-file (expand-file-name "TODO.org" (projectile-project-root)))
+      (let ((file (expand-file-name "TODO.org" (projectile-project-root))))
+        (if (file-exists-p file)
+            (find-file file)
+          (adam/goto-todos)))
     (adam/goto-todos)))
 
 (defun adam/goto-emacs-lisp ()

@@ -359,7 +359,10 @@
 (defun adam/rust-fixup ()
   "Better fixup and formatting function for rust."
   (interactive)
-  (projectile-compile-project "cargo fix --allow-dirty --allow-staged && cargo fmt --all"))
+  (let ((compilation-read-command nil)
+        (projectile-project-compilation-cmd
+         "cargo fix --allow-dirty --allow-staged && cargo fmt --all"))
+    (call-interactively #'projectile-compile-project)))
 
 (use-package rust-mode
   :bind (:map rust-mode-map
@@ -414,7 +417,8 @@
 
 (use-package flycheck
   :config
-  (add-hook 'flycheck-error-list-mode-hook 'adam/flycheck-error-list-hook))
+  (add-hook 'flycheck-error-list-mode-hook 'adam/flycheck-error-list-hook)
+  (flycheck-disabled-checkers '(org-lint)))
 
 (global-flycheck-mode)
 

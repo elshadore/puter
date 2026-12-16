@@ -122,9 +122,10 @@
     lldb
     cmake
     gnumake
+    libtool
+    pkg-config
     btop
     htop-vim
-    enchant
     hunspell
     hunspellDicts.en_GB-large
     networkmanagerapplet

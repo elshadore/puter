@@ -247,13 +247,6 @@
   (add-hook 'js2-mode-hook 'ac-js2-mode)
   (adam/add-lsp-hook 'js-mode-hook))
 
-(use-package jinx
-  :straight nil
-  :load-path "~/.emacs.d/nix-jinx"
-  :bind
-  (("M-s" . jinx-correct)
-   ("M-S" . jinx-languages)))
-
 (use-package visual-fill-column)
 
 (use-package writeroom-mode
@@ -290,8 +283,7 @@
   "Hook for setting indentation on `org-mode'."
   ;; (org-indent-mode)
   (visual-line-mode)
-  (writeroom-mode)
-  (jinx-mode))
+  (writeroom-mode))
 
 (use-package org
   :config
@@ -411,14 +403,13 @@
 (use-package wgsl-mode)
 
 (defun adam/flycheck-error-list-hook ()
+  "Custom hook for `flycheck-mode'."
   (visual-line-mode 1))
 
 (use-package flycheck
   :config
   (add-hook 'flycheck-error-list-mode-hook 'adam/flycheck-error-list-hook)
   (flycheck-disabled-checkers '(org-lint)))
-
-(global-flycheck-mode)
 
 (use-package lsp-mode
   :init

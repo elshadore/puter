@@ -63,6 +63,8 @@
   (adam/set-frame-default-params))
 
 
+(global-flycheck-mode)
+
 (setq doom-ir-black-brighter-comments t)
 (setq doom-ir-black-padded-modeline nil)
 (setq doom-winter-is-coming-brighter-comments t)

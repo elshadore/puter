@@ -46,8 +46,8 @@ PanelWindow {
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 4
-            anchors.rightMargin: 4
-            spacing: 10
+            anchors.rightMargin: 8
+            spacing: 8
 
             Workspaces {
                 id: workspaces

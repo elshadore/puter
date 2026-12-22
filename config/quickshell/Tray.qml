@@ -10,7 +10,7 @@ Row {
     required property var panelWindow
 
     Layout.alignment: Qt.AlignVCenter
-    spacing: 4
+    spacing: 8
 
     Repeater {
         model: SystemTray.items

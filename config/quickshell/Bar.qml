@@ -20,15 +20,9 @@ PanelWindow {
     screen: modelData
 
     anchors {
-        top: true
         left: true
         right: true
-    }
-
-    margins {
-        top: 8
-        left: 8
-        right: 8
+        bottom: true
     }
 
     implicitHeight: 32
@@ -37,7 +31,6 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
-        radius: 14
         color: "#050311"
 
         Rectangle {
@@ -46,15 +39,15 @@ PanelWindow {
                 right: parent.right
                 bottom: parent.bottom
             }
-            anchors.leftMargin: 14
-            anchors.rightMargin: 14
+            anchors.leftMargin: 8
+            anchors.rightMargin: 8
         }
 
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 8
-            anchors.rightMargin: 8
-            spacing: 6
+            anchors.leftMargin: 0
+            anchors.rightMargin: 0
+            spacing: 16
 
             Workspaces {
                 id: workspaces
@@ -62,10 +55,6 @@ PanelWindow {
 
             Item {
                 implicitWidth: 10
-            }
-
-            Music {
-                id: music
             }
 
             Item {

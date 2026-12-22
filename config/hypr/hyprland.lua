@@ -43,15 +43,15 @@ hl.config({
     },
 
     decoration = {
-        rounding = 5,
+        rounding = 1,
         rounding_power = 4,
         active_opacity = 1.0,
         inactive_opacity = 1.0,
         shadow = {
             enabled = true,
-            range = 4,
+            range = 2,
             render_power = 3,
-            color = 0xee1a1a1a,
+            color = "rgba(000000ff)"
         },
         blur = {
             enabled = true,

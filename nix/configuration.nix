@@ -87,6 +87,7 @@
       bolt-launcher
       vbam
       prismlauncher
+      love
     ];
   };
 
@@ -119,6 +120,7 @@
     gcc
     gdb
     clang
+    clang-tools
     lldb
     cmake
     gnumake

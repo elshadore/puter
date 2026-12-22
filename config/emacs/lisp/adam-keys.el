@@ -27,6 +27,7 @@
    '("Z" . adam/zoomer/body)
    '("f" . adam/finder/body)
    '("l" . adam/launcher/body)
+   '("q" . adam/writing-panel/body)
    '("z" . adam/goto/body)
    '("a" . adam/agent-menu/body)
    '("<SPC>" . adam/M-x)

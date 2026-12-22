@@ -105,6 +105,21 @@ _f_: emacs function
   ("RET" nil "quit" :color blue)
   ("q" nil "quit" :color blue))
 
+(defhydra adam/writing-panel (:hint nil :exit t)
+  "
+Writing
+-------------------
+_s_: spell correct
+_l_: line count
+_L_: languages
+
+"
+  ("s" jinx-correct)
+  ("l" count-words)
+  ("L" jinx-languages)
+  ("RET" nil "quit" :color blue)
+  ("q" nil "quit" :color blue))
+
 (defhydra adam/finder (:hint nil :exit t)
   "
 Finder

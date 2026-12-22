@@ -127,8 +127,6 @@
 
 (use-package jinx
   :straight (:host github :repo "minad/jinx")
-  :bind (("M-s" . jinx-correct)
-         ("M-S" . jinx-languages))
   :hook ((org-mode . jinx-mode))
   :config
   (setq jinx-languages "en_GB"))

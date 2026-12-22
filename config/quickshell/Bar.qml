@@ -84,7 +84,8 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
 
             title: bar.activeWindow?.title ?? ""
-            availableWidth: parent.width - 2 * Math.max(workspaceMode.width + workspaces.width + 28, clock.width + tray.width + volume.width + 18) - 32
+            // TODO: Needs to be a better way of doing this...
+            availableWidth: parent.width - 2 * Math.max(workspaces.width + 28, clock.width + tray.width + volume.width + 18) - 32
         }
     }
 }

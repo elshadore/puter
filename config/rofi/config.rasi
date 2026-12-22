@@ -41,7 +41,7 @@ textbox {
 }
 
 listview {
-    lines: 24;
+    lines: 26;
     columns: 1;
     border-color: @adam-green;
 }

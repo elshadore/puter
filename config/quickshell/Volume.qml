@@ -94,7 +94,7 @@ Item {
                         width: parent.width
                         height: parent.height * slider.clampedVolume
                         radius: parent.radius
-                        color: root.muted ? "#9d969e" : "#fcbcff"
+                        color: root.muted ? "#9d969e" : "#f0f0f0"
                     }
                 }
 

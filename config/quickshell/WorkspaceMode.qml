@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Io
 
 Item {
     id: root
@@ -22,6 +23,18 @@ Item {
     Layout.alignment: Qt.AlignVCenter
 
     onModeColorChanged: background.requestPaint()
+
+    function toggleLayout() {
+        const id = Hyprland.focusedWorkspace?.id
+        if (id === undefined)
+            return
+        const next = mode.toLowerCase() === "monocle" ? "dwindle" : "monocle"
+        layoutProcess.command = [
+            "hyprctl", "eval",
+            `hl.workspace_rule({ workspace = "${id}", layout = "${next}" })`
+        ]
+        layoutProcess.running = true
+    }
 
     Canvas {
         id: background
@@ -57,10 +70,24 @@ Item {
         transform: Translate { y: 1 }
     }
 
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.toggleLayout()
+    }
+
     Timer {
+        id: refreshTimer
+
         interval: 500
         running: true
         repeat: true
         onTriggered: Hyprland.refreshWorkspaces()
+    }
+
+    Process {
+        id: layoutProcess
+
+        onExited: refreshTimer.restart()
     }
 }

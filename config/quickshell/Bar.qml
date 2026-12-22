@@ -47,7 +47,7 @@ PanelWindow {
             anchors.fill: parent
             anchors.leftMargin: 4
             anchors.rightMargin: 4
-            spacing: 12
+            spacing: 10
 
             Workspaces {
                 id: workspaces
@@ -65,12 +65,12 @@ PanelWindow {
                 Layout.fillWidth: true
             }
 
-            Volume {
-                id: volume
-            }
-
             Clock {
                 id: clock
+            }
+
+            Volume {
+                id: volume
             }
 
             Tray {

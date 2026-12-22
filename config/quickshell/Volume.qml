@@ -32,11 +32,11 @@ Item {
 
     Image {
         anchors.centerIn: parent
-        width: 18
-        height: 18
+        width: 16
+        height: 16
         source: root.iconSource
-        sourceSize.width: 18
-        sourceSize.height: 18
+        sourceSize.width: 16
+        sourceSize.height: 16
         fillMode: Image.PreserveAspectFit
         opacity: root.muted ? 0.6 : 1
     }
@@ -54,15 +54,15 @@ Item {
         anchor.item: root
         anchor.edges: Edges.Top
         anchor.gravity: Edges.Top
-        anchor.margins.top: 4
-        implicitWidth: 48
+        anchor.margins.top: -10
+        implicitWidth: 32
         implicitHeight: 156
         color: "transparent"
 
         Rectangle {
             anchors.fill: parent
-            radius: 16
-            color: "#0c0723"
+            radius: 1
+            color: "#050311"
             border.width: 1
             border.color: "#18132d"
 
@@ -79,7 +79,7 @@ Item {
                 Rectangle {
                     id: groove
                     anchors.centerIn: parent
-                    width: 6
+                    width: 4
                     height: parent.height
                     radius: width / 2
                     color: "#18132d"
@@ -97,8 +97,8 @@ Item {
                     id: thumb
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: (slider.height - height) * (1 - slider.clampedVolume)
-                    width: 16
-                    height: 16
+                    width: 14
+                    height: 14
                     radius: width / 2
                     color: "#eee7f0"
                 }

@@ -8,7 +8,7 @@ Item {
     property real availableWidth: Infinity
     property int gap: 32
 
-    width: Math.max(0, Math.min(titleText.implicitWidth, maxTitleWidth, availableWidth))
+    width: Math.max(0, Math.min(maxTitleWidth, availableWidth))
     height: titleText.implicitHeight
     clip: true
     transform: Translate { y: 1 }

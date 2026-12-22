@@ -53,6 +53,7 @@ Item {
         color: "#010004"
         font.family: "IosevkaNerdFontMono"
         font.pixelSize: 14
+        font.bold: true
         transform: Translate { y: 1 }
     }
 

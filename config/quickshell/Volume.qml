@@ -139,6 +139,12 @@ Item {
                 font.family: "IosevkaNerdFontMono"
                 font.pixelSize: 11
             }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+                onClicked: root.popupVisible = false
+            }
         }
     }
 }

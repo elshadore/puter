@@ -16,8 +16,7 @@ Item {
     function restartScroll() {
         scrollAnimation.stop()
         marquee.x = 0
-        if (titleText.implicitWidth > width)
-            scrollAnimation.start()
+        scrollAnimation.start()
     }
 
     onWidthChanged: Qt.callLater(titleClip.restartScroll)

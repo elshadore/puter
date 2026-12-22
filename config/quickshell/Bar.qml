@@ -49,6 +49,10 @@ PanelWindow {
             anchors.rightMargin: 8
             spacing: 8
 
+            WorkspaceMode {
+                id: workspaceMode
+            }
+
             Workspaces {
                 id: workspaces
             }
@@ -84,7 +88,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
 
             title: bar.activeWindow?.title ?? ""
-            availableWidth: parent.width - 2 * Math.max(workspaces.width + 16, clock.width + tray.width + volume.width + 18) - 32
+            availableWidth: parent.width - 2 * Math.max(workspaceMode.width + workspaces.width + 28, clock.width + tray.width + volume.width + 18) - 32
         }
     }
 }

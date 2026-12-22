@@ -17,10 +17,12 @@ This will install and linkup the entire system.
 
 ## 🐒 [Misc Config](./config/)
 A collection of miscellaneous config files to be symlinked with [linkup.nix](./nix/linkup.nix).
+- dunst
 - emacs
-- hyprland
-- quickshell
 - gdb
+- hypr (hyprland + hyprpaper)
+- quickshell
+- rofi
 
 ## 🧻 [Scriptz](./scriptz/)
 Some miscellaneous system scriptz. The scriptz directory enabled in the path.

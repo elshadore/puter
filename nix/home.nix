@@ -96,17 +96,7 @@
     };
   };
 
-  services.hyprpaper = {
-    enable = true;
-    settings = {
-      splash = false;
-      wallpaper = {
-        monitor = "*";
-        path = "${config.home.homeDirectory}/puter/Pictures/pape1.jpg";
-        fit_mode = "cover";
-      };
-    };
-  };
+  services.hyprpaper.enable = true;
 
   programs.opencode = {
     enable = true;

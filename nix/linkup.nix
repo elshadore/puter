@@ -15,8 +15,8 @@ in
   };
 
   xdg.configFile = {
-    "hypr/hyprland.lua".source =
-      config.lib.file.mkOutOfStoreSymlink "${puter-config}/hypr/hyprland.lua";
+    "hypr".source =
+      config.lib.file.mkOutOfStoreSymlink "${puter-config}/hypr";
     "quickshell".source =
       config.lib.file.mkOutOfStoreSymlink "${puter-config}/quickshell";
     "dunst".source =

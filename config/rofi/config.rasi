@@ -20,7 +20,7 @@ window {
     location: center;
     border-color: @adam-red;
     border: 2px;
-    border-radius: 8px;
+    border-radius: 1px;
 }
 
 scrollbar {

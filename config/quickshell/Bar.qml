@@ -39,15 +39,15 @@ PanelWindow {
                 right: parent.right
                 bottom: parent.bottom
             }
-            anchors.leftMargin: 8
-            anchors.rightMargin: 8
+            anchors.leftMargin: 0
+            anchors.rightMargin: 0
         }
 
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 0
-            anchors.rightMargin: 0
-            spacing: 16
+            anchors.leftMargin: 4
+            anchors.rightMargin: 4
+            spacing: 12
 
             Workspaces {
                 id: workspaces

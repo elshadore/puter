@@ -5,9 +5,7 @@
     ./zsh.nix
     ./tmux.nix
     ./alacritty.nix
-    ./rofi.nix
     ./btop.nix
-    ./dunst.nix
     ./linkup.nix
     ./miku-cursor.nix
     ./gtk.nix
@@ -16,6 +14,9 @@
   home.username = "adam";
   home.homeDirectory = "/home/adam";
   home.stateVersion = "26.11";
+
+  services.dunst.enable = true;
+  xdg.configFile."dunst/dunstrc".enable = false;
 
   programs.quickshell = {
     enable = true;

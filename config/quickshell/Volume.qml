@@ -43,8 +43,13 @@ Item {
 
     MouseArea {
         anchors.fill: parent
-        acceptedButtons: Qt.RightButton
-        onClicked: root.popupVisible = !root.popupVisible
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton)
+                root.popupVisible = !root.popupVisible
+            else if (root.audio)
+                root.audio.muted = !root.audio.muted
+        }
     }
 
     PopupWindow {

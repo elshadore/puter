@@ -65,6 +65,10 @@ PanelWindow {
                 Layout.fillWidth: true
             }
 
+            Volume {
+                id: volume
+            }
+
             Clock {
                 id: clock
             }
@@ -80,7 +84,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
 
             title: bar.activeWindow?.title ?? ""
-            availableWidth: parent.width - 2 * Math.max(workspaces.width + 16, clock.width + tray.width + 6) - 32
+            availableWidth: parent.width - 2 * Math.max(workspaces.width + 16, clock.width + tray.width + volume.width + 18) - 32
         }
     }
 }

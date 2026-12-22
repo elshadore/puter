@@ -4,9 +4,9 @@ Item {
     id: titleClip
 
     property string title: ""
-    property int maxTitleWidth: 750
+    property int maxTitleWidth: 500
     property real availableWidth: Infinity
-    property int gap: 48
+    property int gap: 32
 
     width: Math.max(0, Math.min(titleText.implicitWidth, maxTitleWidth, availableWidth))
     height: titleText.implicitHeight

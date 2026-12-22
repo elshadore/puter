@@ -49,10 +49,6 @@ PanelWindow {
             anchors.rightMargin: 8
             spacing: 8
 
-            WorkspaceMode {
-                id: workspaceMode
-            }
-
             Workspaces {
                 id: workspaces
             }

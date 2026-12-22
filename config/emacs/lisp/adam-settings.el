@@ -2,7 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-(setq ring-bell-function 'ignore)
 
 (setq custom-file "~/.emacs.d/custom.el")
 (scroll-bar-mode -1)
@@ -10,8 +9,11 @@
 (tooltip-mode -1)
 (set-fringe-mode -1)
 (menu-bar-mode -1)
+
+(setq ring-bell-function 'ignore)
 (setq visible-bell nil)
-(setq inhibit-startup-screen t)
+(setq inhibit-startup-screen nil)
+
 (column-number-mode 1)
 (setq-default cursor-in-non-selected-windows nil)
 

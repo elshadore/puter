@@ -74,8 +74,10 @@
 (adam/load-theme 'doom-ir-black)
 
 (load-file custom-file)
-(adam/goto-todos)
+
+;; (adam/goto-todos)
 
 (provide 'init)
+
 ;;; init.el ends here
 (put 'downcase-region 'disabled nil)

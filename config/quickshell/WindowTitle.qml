@@ -6,12 +6,9 @@ Item {
     property string title: ""
     property int maxTitleWidth: 500
     property real availableWidth: Infinity
-    property int gap: 32
+    property int gap: 16
 
-    readonly property real period: titleText.implicitWidth + gap
-    readonly property int copyCount: Math.max(2, Math.ceil((width + gap) / Math.max(1, period)) + 1)
-
-    width: Math.max(0, Math.min(maxTitleWidth, availableWidth))
+    width: Math.max(0, Math.min(titleText.implicitWidth, maxTitleWidth, availableWidth))
     height: titleText.implicitHeight
     clip: true
     transform: Translate { y: 1 }
@@ -19,7 +16,8 @@ Item {
     function restartScroll() {
         scrollAnimation.stop()
         marquee.x = 0
-        scrollAnimation.start()
+        if (titleText.implicitWidth > width)
+            scrollAnimation.start()
     }
 
     onWidthChanged: Qt.callLater(titleClip.restartScroll)
@@ -27,7 +25,7 @@ Item {
     Item {
         id: marquee
         x: 0
-        width: titleClip.copyCount * titleClip.period - titleClip.gap
+        width: titleText.implicitWidth + titleClip.gap + repeatText.implicitWidth
         height: titleClip.height
 
         Text {
@@ -41,16 +39,13 @@ Item {
             onTextChanged: Qt.callLater(titleClip.restartScroll)
         }
 
-        Repeater {
-            model: titleClip.copyCount - 1
-
-            Text {
-                x: (index + 1) * titleClip.period
-                text: titleClip.title
-                color: "#eee7f0"
-                font.family: "IosevkaNerdFontMono"
-                font.pixelSize: 14
-            }
+        Text {
+            id: repeatText
+            x: titleText.implicitWidth + titleClip.gap
+            text: titleClip.title
+            color: "#eee7f0"
+            font.family: "IosevkaNerdFontMono"
+            font.pixelSize: 14
         }
     }
 

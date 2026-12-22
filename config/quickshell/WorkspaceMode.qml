@@ -20,7 +20,7 @@ Item {
         onPaint: {
             const ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
-            ctx.fillStyle = "#2e5d45"
+            ctx.fillStyle = "#98ff8a"
             ctx.beginPath()
             ctx.moveTo(0, 0)
             ctx.lineTo(width - root.arrowWidth, 0)
@@ -40,7 +40,7 @@ Item {
         anchors.centerIn: parent
         anchors.horizontalCenterOffset: -root.arrowWidth / 2
         text: root.mode.toUpperCase()
-        color: "#eee7f0"
+        color: "#010004"
         font.family: "IosevkaNerdFontMono"
         font.pixelSize: 14
         transform: Translate { y: 1 }

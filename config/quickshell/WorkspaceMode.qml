@@ -7,11 +7,21 @@ Item {
     id: root
 
     readonly property string mode: Hyprland.focusedWorkspace?.lastIpcObject?.tiledLayout ?? ""
+    readonly property color modeColor: {
+        const layout = mode.toLowerCase()
+        if (layout === "dwindle")
+            return "#98ff8a"
+        if (layout === "monocle")
+            return "#8ac7ff"
+        return "#c89bff"
+    }
     readonly property real arrowWidth: 8
 
     implicitWidth: label.implicitWidth + 24
     implicitHeight: 22
     Layout.alignment: Qt.AlignVCenter
+
+    onModeColorChanged: background.requestPaint()
 
     Canvas {
         id: background
@@ -20,7 +30,7 @@ Item {
         onPaint: {
             const ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
-            ctx.fillStyle = "#98ff8a"
+            ctx.fillStyle = root.modeColor
             ctx.beginPath()
             ctx.moveTo(0, 0)
             ctx.lineTo(width - root.arrowWidth, 0)

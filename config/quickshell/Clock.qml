@@ -11,6 +11,7 @@ Text {
     color: "#9d969e"
     font.family: "IosevkaNerdFontMono"
     font.pixelSize: 14
+    transform: Translate { y: 1 }
 
     Timer {
         interval: 1000

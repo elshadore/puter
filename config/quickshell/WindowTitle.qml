@@ -11,6 +11,7 @@ Item {
     width: Math.max(0, Math.min(titleText.implicitWidth, maxTitleWidth, availableWidth))
     height: titleText.implicitHeight
     clip: true
+    transform: Translate { y: 1 }
 
     function restartScroll() {
         scrollAnimation.stop()

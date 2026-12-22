@@ -29,11 +29,10 @@ Item {
         if (id === undefined)
             return
         const next = mode.toLowerCase() === "monocle" ? "dwindle" : "monocle"
-        layoutProcess.command = [
+        layoutProcess.exec([
             "hyprctl", "eval",
             `hl.workspace_rule({ workspace = "${id}", layout = "${next}" })`
-        ]
-        layoutProcess.running = true
+        ])
     }
 
     Canvas {
@@ -79,7 +78,7 @@ Item {
     Timer {
         id: refreshTimer
 
-        interval: 500
+        interval: 100
         running: true
         repeat: true
         onTriggered: Hyprland.refreshWorkspaces()

@@ -75,16 +75,12 @@ PanelWindow {
             }
         }
 
-        Text {
+        WindowTitle {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, parent.width - 2 * Math.max(workspaces.width + music.width + 16, clock.width + tray.width + 6) - 32)
-            text: bar.activeWindow?.title ?? ""
-            color: "#eee7f0"
-            font.family: "IosevkaNerdFontMono"
-            font.pixelSize: 14
-            horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight
+
+            title: bar.activeWindow?.title ?? ""
+            availableWidth: parent.width - 2 * Math.max(workspaces.width + 16, clock.width + tray.width + 6) - 32
         }
     }
 }

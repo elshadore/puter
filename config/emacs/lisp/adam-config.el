@@ -287,7 +287,7 @@
 
 (defun adam/org-hook ()
   "Hook for setting indentation on `org-mode'."
-  ;; (org-indent-mode)
+  (org-indent-mode)
   (visual-line-mode)
   (writeroom-mode))
 
@@ -309,7 +309,6 @@
 
 (use-package sly
   :config
-  ;; (setq inferior-lisp-program "ros dynamic-space-size=4Gb -L sbcl -Q -l ~/.sbclrc run")
   (setq inferior-lisp-program "sbcl")
   (add-to-list 'auto-mode-alist '(".sbclrc" . lisp-mode)))
 

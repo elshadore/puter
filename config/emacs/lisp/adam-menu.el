@@ -109,12 +109,14 @@ _f_: emacs function
   "
 Writing
 -------------------
-_s_: spell correct
+_r_: spell correct
+_t_: jinx mode toggle
 _l_: line count
 _L_: languages
 
 "
-  ("s" jinx-correct)
+  ("r" jinx-correct)
+  ("t" jinx-mode)
   ("l" count-words)
   ("L" jinx-languages)
   ("RET" nil "quit" :color blue)

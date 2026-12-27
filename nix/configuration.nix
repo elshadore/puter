@@ -139,6 +139,7 @@
     cloc
     ffmpeg
     yt-dlp
+    dtach
   ];
 
   networking.firewall.enable = true;

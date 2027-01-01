@@ -6,6 +6,7 @@ in
 {
   home.file = {
     ".gdbinit".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/gdb/.gdbinit";
+    ".sbclrc".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/sbcl/.sbclrc";
     ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/init.el";
     ".emacs.d/early-init.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/early-init.el";
     ".emacs.d/custom.el".source = config.lib.file.mkOutOfStoreSymlink "${puter-config}/emacs/custom.el";

@@ -59,7 +59,6 @@
 
   users.users."adam" = { isNormalUser = true; description = "adam"; shell = pkgs.zsh; extraGroups = [ "networkmanager" "wheel" ]; packages = with pkgs; [
       steam
-      steamcmd
       dunst
       wl-clipboard
       cliphist

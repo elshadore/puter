@@ -114,7 +114,9 @@
     rustfmt
     zig
     zls
-    python315
+    (python315.overrideAttrs (old: {
+      passthru = builtins.removeAttrs old.passthru [ "doc" ];
+    }))
     python3Packages.python-lsp-server
     gcc
     gdb
